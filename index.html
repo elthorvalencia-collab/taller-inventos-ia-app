@@ -129,6 +129,24 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 .reto{background:linear-gradient(135deg,#fff3bf,#ffe3e3);border:2px dashed #fab005}
 .levelbar{height:12px;background:#e9ecef;border-radius:99px;overflow:hidden;margin-top:6px}
 .levelbar i{display:block;height:100%;background:linear-gradient(90deg,#fab005,#ff8787)}
+
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qgrid label{margin-top:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.checks label{margin:0;background:#e7f7fa;border:1.5px solid #b8e6ee;border-radius:999px;padding:8px 12px;font-size:14.5px;display:flex;gap:6px;align-items:center}
+.checks input{width:20px;height:20px;accent-color:var(--teal)}
+.fotoPrev{width:100%;border-radius:16px;border:2px solid #b8e6ee;margin-top:10px;display:block}
+.fotoWrap{position:relative}
+.fotoMed{position:absolute;left:10px;bottom:10px;background:rgba(10,40,50,.85);color:#fff;font-weight:800;padding:6px 12px;border-radius:999px;font-size:14px}
+#canvas3d{width:100%;height:auto;display:block;background:linear-gradient(180deg,#d0ebff,#e7f7fa);border-radius:16px;touch-action:none;cursor:grab}
+ol.pasos li.hablando{background:#fff3bf;border-radius:14px;padding-left:8px;padding-right:8px;box-shadow:0 0 0 2px var(--yellow)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.formgrid input,.formgrid select,.fullin{width:100%;padding:12px;border:2px solid #dee2e6;border-radius:12px;font-size:16px;box-sizing:border-box;font-family:inherit}
+.vit-item,.ped-item{border:2px solid #e9ecef;border-radius:16px;padding:12px;margin:9px 0;background:#fff}
+.precio-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed #eadfc6;font-size:15px}
+.precio-row span{flex:1}
+.precio-row input{width:105px;padding:10px;border:2px solid #dee2e6;border-radius:11px;font-size:16px;text-align:right}
+nav button{font-size:11.5px}
 @media print{nav,.btn,.btn2,.toggle,.chips,.mic{display:none!important}body{background:#fff}.wrap{padding-bottom:10px}}
 </style>
 </head>
@@ -136,7 +154,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v2.2 Súper App · Google y Facebook</span></div>
+<span class="badge">🚀 v3.0 MEGA · cerebro, foto, 3D y vitrina</span></div>
 </div></header>
 
 <div class="wrap">
@@ -178,6 +196,29 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <option value="medio" selected>💵 Normal: $300 a $800</option>
 <option value="alto">💎 Mejor acabado: $800 a $2,000</option>
 </select>
+
+<h3>🧠 Preguntas inteligentes</h3>
+<div class="qgrid">
+<div><label for="qLugar">¿Dónde va a estar?</label>
+<select id="qLugar"><option value="interior">🏠 Adentro</option><option value="exterior">🌧️ Afuera / patio</option><option value="ambos">🔄 Adentro y afuera</option></select></div>
+<div><label for="qPara">¿Para quién es?</label>
+<select id="qPara"><option value="yo">🙋 Para mí</option><option value="familia">👨‍👩‍👧 Para mi familia</option><option value="ninos">🧒 Para niños</option><option value="cliente">💰 Para un cliente</option></select></div>
+</div>
+<label>¿Qué herramientas tienes?</label>
+<div class="checks" id="qTools">
+<label><input type="checkbox" value="taladro"> Taladro</label>
+<label><input type="checkbox" value="serrucho"> Serrucho</label>
+<label><input type="checkbox" value="costura"> Costura</label>
+<label><input type="checkbox" value="ninguna"> Casi ninguna</label>
+</div>
+<h3>📸 Foto de tu idea, tu lugar o tus materiales</h3>
+<p class="muted" style="margin-top:0;font-size:14.5px">La foto se queda en tu celular, no se sube a ningún servidor.</p>
+<input type="file" id="fotoInput" accept="image/*" capture="environment" class="fullin">
+<div class="fotoWrap"><img id="fotoPrev" class="fotoPrev hidden" alt="Foto de tu idea"><span id="fotoMed" class="fotoMed hidden"></span></div>
+<div class="qgrid">
+<div><label for="medAncho">Ancho del lugar (cm)</label><input id="medAncho" type="number" inputmode="numeric" min="1" placeholder="Ej. 80" class="fullin"></div>
+<div><label for="medAlto">Alto del lugar (cm)</label><input id="medAlto" type="number" inputmode="numeric" min="1" placeholder="Ej. 120" class="fullin"></div>
+</div>
 <button class="btn" id="crearBtn">✨ CREAR MI INVENTO</button>
 <p class="muted" style="font-size:14px;margin-bottom:0">Precios aproximados de materiales en México. Antes de comprar, confirma en tu ferretería o tienda de la zona.</p>
 </div>
@@ -219,6 +260,59 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 </div>
 </section>
 
+
+<!-- VITRINA -->
+<section id="tab-vitrina" class="hidden">
+<div class="card">
+<h2>🏪 Vitrina de vecinos</h2>
+<p class="muted">Publica tus inventos con precio y compártelos por WhatsApp. <b>Honesto:</b> por ahora la vitrina vive en este celular y se comparte por WhatsApp; el servidor para que la vea todo Tampico queda preparado para la siguiente etapa, todavía no es global.</p>
+<label for="vitSelect">Elige un invento guardado</label>
+<select id="vitSelect"></select>
+<label for="vitPrecio">Precio de venta ($)</label>
+<input id="vitPrecio" type="number" inputmode="numeric" min="1" class="fullin" placeholder="Ej. 350">
+<button class="btn" id="vitPublicar">📣 Publicar en mi vitrina</button>
+<div id="vitLista"></div>
+</div>
+<div class="card reto">
+<h2>🏆 Reto semanal de inventores</h2>
+<p id="retoSemanal" style="font-size:17px;font-weight:700"></p>
+<button class="btn2" id="retoSemanalBtn">💡 Aceptar el reto</button>
+</div>
+<div class="card">
+<h2>👑 Ranking de inventores</h2>
+<p class="muted" style="font-size:14.5px">Puntos de los perfiles de este celular: guardar inventos, favoritos y vendidos.</p>
+<div id="rankingLista"></div>
+</div>
+</section>
+
+<!-- NEGOCIO -->
+<section id="tab-negocio" class="hidden">
+<div class="card">
+<h2>💼 Modo negocio</h2>
+<p class="muted">Pedidos, clientes y ganancias de tu perfil, guardados en este celular. Los cobros con tarjeta quedan preparados para Play Store; aquí no se cobra ni se piden datos bancarios.</p>
+<div class="stats">
+<div class="stat"><b id="negVentas">$0</b>Ventas del mes</div>
+<div class="stat"><b id="negAnticipos">$0</b>Anticipos recibidos</div>
+<div class="stat"><b id="negPendientes">0</b>Pedidos pendientes</div>
+<div class="stat"><b id="negClientes">0</b>Clientes</div>
+</div>
+<h3>➕ Nuevo pedido</h3>
+<div class="formgrid">
+<input id="pedCliente" placeholder="Nombre del cliente">
+<input id="pedInvento" placeholder="¿Qué invento?">
+<input id="pedPrecio" type="number" inputmode="numeric" min="0" placeholder="Precio $">
+<input id="pedAnticipo" type="number" inputmode="numeric" min="0" placeholder="Anticipo $">
+<input id="pedFecha" type="date">
+<select id="pedEstado"><option value="pendiente">⏳ Pendiente</option><option value="proceso">🛠️ En proceso</option><option value="entregado">✅ Entregado</option><option value="pagado">💰 Pagado</option></select>
+</div>
+<button class="btn" id="pedAgregar">Guardar pedido</button>
+<h3>📋 Mis pedidos</h3>
+<div id="pedLista"></div>
+<h3>👥 Mis clientes</h3>
+<div id="cliLista"></div>
+</div>
+</section>
+
 <!-- PRECIOS -->
 <section id="tab-precios" class="hidden">
 <div class="card">
@@ -250,6 +344,15 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 </div>
 </section>
 
+
+<div class="card">
+<h2>🏪 Precios de mi ferretería</h2>
+<p class="muted">Pon los precios reales de tu ferretería de Tampico, Madero o Altamira y la app los usará en tus costos. Se guardan en tu perfil, en este celular. Los de referencia son aproximados: confirma antes de comprar.</p>
+<div id="preciosLista"></div>
+<button class="btn" id="preciosGuardar">💾 Guardar mis precios</button>
+<button class="btn2" id="preciosReset">↩️ Volver a precios de referencia</button>
+</div>
+
 <!-- AYUDA -->
 <section id="tab-ayuda" class="hidden">
 <div class="card">
@@ -269,16 +372,21 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <p>En <b>Mis inventos</b> descarga tu respaldo y tráelo en el celular nuevo con “Traer mi respaldo”. Así no pierdes nada.</p>
 <h3>¿De quién es esta app?</h3>
 <p><b>Taller de Inventos IA</b> es creación de <b>Héctor Valencia</b>, de Tampico, Tamaulipas. © 2026 Héctor Valencia. Todos los derechos reservados: nadie puede copiar el código, el nombre ni el logo, ni vender copias sin su permiso por escrito. Tus inventos guardados son tuyos.</p>
+
+<h3>🚀 ¿Qué trae la v3.0 MEGA?</h3>
+<p>Cerebro inventor con muchos más tipos de invento y preguntas inteligentes, foto de tu lugar con medidas, vista 3D que se gira con el dedo, voz que te lee los pasos, vitrina de vecinos, modo negocio con pedidos y precios de tu ferretería. Todo en este celular; la vitrina global con servidor viene en la siguiente etapa.</p>
 <button class="btn2" id="ejemploBtn">🎲 Dame una idea de ejemplo</button>
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v2.2 Súper App</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v3.0 MEGA</footer>
 </div>
 
 <nav><div class="nav-in">
 <button data-tab="crear" class="on"><b>💡</b>Crear</button>
 <button data-tab="mis"><b>📦</b>Mis inventos</button>
+<button data-tab="vitrina"><b>🏪</b>Vitrina</button>
+<button data-tab="negocio"><b>💼</b>Negocio</button>
 <button data-tab="precios"><b>💛</b>Precios</button>
 <button data-tab="ayuda"><b>❓</b>Ayuda</button>
 </div></nav>
@@ -394,6 +502,97 @@ const CATS=[
  steps:["Mide el espacio donde irá y corta la tabla a esa medida.","Lija bien todos los bordes.","Atornilla las patas con escuadras, bien a escuadra.","Pinta o barniza y deja secar un día.","Ponlo en su lugar y pruébalo con peso poco a poco.","Si se mueve, agrega un travesaño entre las patas."],
  tools:"Serrucho, taladro, lija, brocha",time:"3 horas",diff:"Media",medidas:"80×40×45 cm (ajústalo a tu espacio)",
  safety:"Usa lentes al cortar y lija los filos para evitar astillas."},
+
+{key:"lluvia",words:["lluvia","captar agua","tinaco","gotera","techo","canaleta"],icon:"🌧️",color:"#1971c2",
+ title:"Captador de agua de lluvia",desc:"Junta el agua del techo en un tambo con filtro sencillo para regar, lavar el patio o el baño. En Tampico llueve fuerte: aprovéchala.",
+ mats:[["Tambo o garrafón grande con tapa",180],["Canaleta o tubo PVC 3 pulgadas (2 m)",90],["Malla mosquitera (1 m)",45],["Llave de paso PVC",40],["Grava y arena para filtro",35]],
+ steps:["Pon la canaleta en la orilla del techo con leve bajada hacia el tambo.","Coloca la malla en la entrada para detener hojas.","Arma el filtro con capas de grava y arena en una cubeta.","Conecta la salida del filtro al tambo con tapa.","Pon la llave de paso abajo para sacar el agua.","La primera lluvia déjala correr unos minutos antes de guardar."],
+ tools:"Segueta, taladro, cinta",time:"2 a 3 horas",diff:"Media",medidas:"Tambo 60 cm de diámetro · canaleta a 2.20 m",
+ safety:"Esa agua es para riego y limpieza, no para tomar. Tapa siempre el tambo contra mosquitos."},
+{key:"sombra",words:["sombra","toldo","sol fuerte","patio caliente","malla sombra"],icon:"⛱️",color:"#e67700",
+ title:"Toldo de sombra para patio",desc:"Una sombra fresca y barata para el patio o el puesto, con malla sombra que deja pasar el aire y no se vuela fácil.",
+ mats:[["Malla sombra 3×3 m",220],["4 postes de madera o tubo",160],["Cuerda o cable acerado (10 m)",60],["Armellas y tensores",55],["Cinchos gruesos",30]],
+ steps:["Mide el patio y marca dónde irán los 4 postes.","Entierra o fija los postes bien firmes, con leve inclinación para la lluvia.","Pasa la cuerda entre postes formando un rectángulo.","Amarra la malla sombra esquina por esquina, tensa pero sin romperla.","Refuerza los bordes con cinchos cada 50 cm.","Revisa la tensión después de la primera lluvia."],
+ tools:"Pala, martillo, escalera, tijeras",time:"3 horas",diff:"Media",medidas:"3×3 m · altura 2.30 m de un lado y 2.10 del otro",
+ safety:"En tormenta fuerte baja la malla: el viento la puede arrancar con todo y postes."},
+{key:"huerto",words:["huerto","sembrar","verduras","chiles","tomate","cilantro","hierbas"],icon:"🌿",color:"#2b8a3e",
+ title:"Huerto vertical casero",desc:"Siembra chiles, cilantro y hierbas en botellas colgadas en la pared: ocupa casi nada de espacio y se riega fácil.",
+ mats:[["Botellas PET de 2 L (8)",40],["Tubo PVC o palo para colgar",55],["Tierra preparada (1 costal chico)",70],["Semillas o plantitas",60],["Cuerda y ganchos",35]],
+ steps:["Corta las botellas a la mitad y haz hoyitos abajo para drenar.","Llena con tierra preparada sin apretarla mucho.","Siembra las semillas o trasplanta las plantitas.","Cuelga las botellas en filas con la cuerda, donde dé sol de mañana.","Riega poquito cada mañana.","Cosecha cortando solo lo que necesites para que siga dando."],
+ tools:"Tijeras, clavo caliente, pala chica",time:"2 horas",diff:"Fácil",medidas:"Cada botella 30 cm · filas a 40 cm",
+ safety:"Lava bien las verduras antes de comerlas y no uses botellas de químicos."},
+{key:"gallinero",words:["gallina","gallinas","huevos","pollo de patio","gallinero"],icon:"🐔",color:"#d9480f",
+ title:"Gallinero casero seguro",desc:"Un gallinero sencillo con malla y techo para tener huevos frescos en casa, protegido de perros y lluvia.",
+ mats:[["Madera o tarimas (3)",150],["Malla gallinera (4 m)",160],["Lámina o plástico grueso para techo",90],["Bisagras y pasador",45],["Comedero y bebedero",70]],
+ steps:["Arma la caja principal con tarimas, dejando puerta al frente.","Forra los lados con malla bien grapada, sin huecos.","Pon el techo inclinado para que escurra la lluvia.","Adentro coloca un palo alto para que duerman y un rincón con paja para huevos.","Pon comedero y bebedero fuera del alcance de la lluvia.","Cierra con pasador cada noche."],
+ tools:"Martillo, grapadora, segueta, taladro",time:"4 horas",diff:"Media",medidas:"120×80×100 cm para 3 a 4 gallinas",
+ safety:"Limpia el gallinero cada semana y lávate las manos después de tocar a las aves."},
+{key:"mosquitos",words:["mosquito","mosquitos","zancudo","dengue","mosca","moscas"],icon:"🦟",color:"#0ca678",
+ title:"Trampa casera contra mosquitos",desc:"Una trampa barata con botella y levadura que atrae mosquitos sin insecticida, ideal para patio y cuartos.",
+ mats:[["Botella PET de 2 L",10],["Azúcar (media taza)",10],["Levadura seca (1 sobre)",15],["Cinta negra o tela oscura",25],["Agua tibia",0]],
+ steps:["Corta la botella a un tercio de arriba.","Disuelve el azúcar en agua tibia y viértela en la parte de abajo.","Agrega la levadura sin revolver.","Mete la parte de arriba boca abajo, como embudo.","Forra la botella con cinta negra dejando la boca libre.","Ponla en rincones oscuros y cámbiala cada 2 semanas."],
+ tools:"Tijeras, cinta",time:"20 minutos",diff:"Fácil",medidas:"Botella 30 cm de alto",
+ safety:"No elimina todos los mosquitos: quita también el agua estancada de tu patio."},
+{key:"deshidratador",words:["deshidratar","secar fruta","mango seco","deshidratador","conservar comida"],icon:"🥭",color:"#f08c00",
+ title:"Deshidratador solar de frutas",desc:"Seca mango, plátano o chile con el sol de Tampico y guarda fruta por semanas sin refrigerador. También se puede vender.",
+ mats:[["Caja de madera o cartón grueso",80],["Malla mosquitera (1 m)",45],["Plástico transparente grueso",40],["Rejillas o palitos de madera",35],["Pintura negra mate",50]],
+ steps:["Pinta la caja por dentro de negro para guardar calor.","Pon rejillas adentro donde irá la fruta en rebanadas delgadas.","Cubre la parte de arriba con el plástico como ventana al sol.","Deja huecos con malla abajo y arriba para que corra el aire.","Pon la fruta sin encimarla y orienta la caja al sol.","En 1 o 2 días de sol fuerte queda seca; guárdala en frasco sellado."],
+ tools:"Tijeras, brocha, grapadora",time:"2 horas + secado",diff:"Fácil",medidas:"Caja 60×40×25 cm",
+ safety:"Cubre con malla para que no entren moscas y guarda solo fruta bien seca, sin humedad."},
+{key:"filtro",words:["filtrar agua","agua limpia","filtro de agua","purificar"],icon:"🚰",color:"#1098ad",
+ title:"Filtro casero de agua por capas",desc:"Un filtro de arena y grava que quita tierra y turbiedad al agua de lluvia o de pozo para usos de la casa.",
+ mats:[["2 cubetas con tapa",120],["Arena fina lavada",40],["Grava y piedras",40],["Carbón vegetal molido",35],["Llave de paso PVC",40]],
+ steps:["Haz hoyitos en el fondo de la cubeta de arriba.","Pon capas: piedras, grava, carbón y arena fina arriba.","Coloca esa cubeta sobre la otra, que llevará la llave abajo.","Vierte el agua despacio por arriba.","Las primeras pasadas tíralas hasta que salga clara.","Lava la arena cada mes."],
+ tools:"Taladro, tijeras",time:"1 a 2 horas",diff:"Fácil",medidas:"Cubetas de 20 L · capas de 8 cm",
+ safety:"Quita tierra, pero NO hace el agua segura para tomar. Para beber, hiérvela o usa agua purificada."},
+{key:"composta",words:["composta","abono","desechos organicos","fertilizante natural"],icon:"♻️",color:"#5c940d",
+ title:"Compostero casero sin olores",desc:"Convierte cáscaras y restos de cocina en abono para tus plantas, en un tambo que se gira fácil.",
+ mats:[["Tambo o cubeta grande con tapa",140],["Hojas secas o aserrín",30],["Bisagras y pasador",40],["Base de madera para girar",70],["Malla para ventilación",35]],
+ steps:["Haz hoyitos de ventilación cubiertos con malla.","Pon una capa de hojas secas en el fondo.","Agrega restos de cocina y cúbrelos siempre con hojas secas.","Mantén húmedo como esponja escurrida, sin encharcar.","Gira o revuelve cada 3 días.","En 4 a 6 semanas tendrás abono oscuro listo."],
+ tools:"Taladro, segueta",time:"2 horas",diff:"Fácil",medidas:"Tambo 60 L · base 50 cm",
+ safety:"No metas carne, huesos ni aceites: atraen animales y mal olor."},
+{key:"tendedero",words:["tendedero","colgar ropa","secar ropa","ropa mojada"],icon:"👕",color:"#3b5bdb",
+ title:"Tendedero plegable ahorra espacio",desc:"Un tendedero que se abre cuando lavas y se guarda pegado a la pared, ideal para casas y cuartos chicos.",
+ mats:[["Tubo PVC o madera delgada (4 m)",90],["Cuerda para tendedero (10 m)",35],["Bisagras (4)",45],["Ganchos y taquetes",30],["Pintura o barniz",40]],
+ steps:["Arma un rectángulo con el tubo o la madera.","Pasa la cuerda en zigzag bien tensa entre los lados.","Fija un lado a la pared con bisagras.","Pon un apoyo plegable o cadena para sostenerlo abierto.","Prueba con ropa mojada poco a poco.","Al terminar, dóblalo contra la pared."],
+ tools:"Segueta, taladro, desarmador",time:"2 horas",diff:"Media",medidas:"120×60 cm abierto",
+ safety:"Fija bien los taquetes a la pared: la ropa mojada pesa mucho."},
+{key:"zapatero",words:["zapatero","zapatos","tenis tirados","guardar calzado"],icon:"👟",color:"#862e9c",
+ title:"Zapatero de tubos para la entrada",desc:"Un zapatero ligero de PVC que ordena los zapatos de toda la familia junto a la puerta.",
+ mats:[["Tubo PVC 1 pulgada (6 m)",110],["Codos y tees PVC (12)",85],["Pegamento PVC",35],["Pintura en aerosol",60],["Tapas o regatones",25]],
+ steps:["Corta los tubos: laterales, travesaños y patas según tu medida.","Arma primero los dos lados como escaleritas.","Une los lados con travesaños largos donde irán los zapatos.","Pega las uniones y deja secar 1 hora.","Pinta del color que combine con tu casa.","Coloca los pares por tamaño, los de diario abajo."],
+ tools:"Segueta, lija, cinta métrica",time:"2 horas",diff:"Fácil",medidas:"80 cm ancho · 3 niveles · 25 cm fondo",
+ safety:"Trabaja el pegamento PVC en lugar ventilado."},
+{key:"casaperro",words:["casa para perro","casita de perro","cucha","donde duerma mi perro"],icon:"🏠",color:"#a61e4d",
+ title:"Casita fresca para tu perro",desc:"Una casita con techo inclinado y piso elevado para que tu perro duerma seco y fresco, sin gastar mucho.",
+ mats:[["Tarimas o madera (3)",150],["Lámina o plástico grueso",90],["Tornillos y escuadras",40],["Pintura exterior",60],["Colchoneta o tela gruesa",50]],
+ steps:["Arma el piso elevado unos 10 cm para que no se moje.","Levanta paredes dejando la puerta al frente, del tamaño de tu perro.","Pon el techo inclinado con volado para la lluvia.","Lija y pinta por fuera con pintura exterior.","Mete la colchoneta y una prenda con tu olor.","Ubícala donde dé sombra en la tarde."],
+ tools:"Serrucho, taladro, martillo, brocha",time:"3 a 4 horas",diff:"Media",medidas:"90×70×75 cm para perro mediano",
+ safety:"Que siempre tenga agua limpia cerca y nunca lo dejes amarrado al sol."},
+{key:"carrito",words:["carrito","mandado","carretilla","llevar garrafon","cargar garrafón"],icon:"🛒",color:"#1971c2",
+ title:"Carrito para mandado y garrafón",desc:"Un carrito fuerte con ruedas grandes para traer el mandado o el garrafón sin cargar en la espalda.",
+ mats:[["Tubo de acero o madera fuerte",160],["2 ruedas de carretilla o bici chica",180],["Eje y tuercas",45],["Base de madera o reja plástica",70],["Cuerda o cincho para amarrar",30]],
+ steps:["Arma el marco en forma de L con la base abajo.","Monta el eje con las ruedas bien apretadas.","Fija la base o reja sobre el marco.","Pon agarraderas cómodas arriba, a tu altura.","Amarra el garrafón con el cincho y prueba en la banqueta.","Ajusta la inclinación hasta que ruede ligero."],
+ tools:"Segueta, taladro, llaves",time:"3 horas",diff:"Media",medidas:"Base 35×35 cm · alto 110 cm",
+ safety:"No sobrecargues en bajadas y revisa que las tuercas de las ruedas estén apretadas."},
+{key:"rampa",words:["rampa","silla de ruedas","abuelo","abuela","baston","bastón","movilidad"],icon:"♿",color:"#0b7285",
+ title:"Rampa y apoyo seguro en casa",desc:"Una rampa suave con barandal para que tu abuelo o abuela entre sin riesgo de caída.",
+ mats:[["Madera gruesa o triplay fenólico",260],["Barandal de tubo o madera",140],["Tornillos y escuadras",50],["Cinta antiderrapante",60],["Pintura exterior",60]],
+ steps:["Mide el alto del escalón: la rampa debe ser larga y suave, mínimo 6 veces el alto.","Arma la estructura con apoyos cada 60 cm.","Fija la superficie y pega cinta antiderrapante en franjas.","Instala el barandal a 85 cm de alto, bien firme.","Prueba primero sin peso y luego acompañado.","Revisa tornillos cada mes."],
+ tools:"Serrucho, taladro, nivel, desarmador",time:"4 horas",diff:"Media",medidas:"Ancho 90 cm · pendiente suave",
+ safety:"Si la pendiente queda muy inclinada, no la uses: busca ayuda de un carpintero o albañil."},
+{key:"hamaca",words:["hamaca","descansar","siesta","mecedora"],icon:"🌴",color:"#e8590c",
+ title:"Soporte portátil para hamaca",desc:"Un soporte firme para colgar tu hamaca donde quieras, sin perforar paredes.",
+ mats:[["Madera gruesa 4×4 (3 piezas)",240],["Tornillos largos con tuerca",60],["Armellas grandes (2)",40],["Cadena o cuerda gruesa",55],["Lija y barniz",50]],
+ steps:["Corta dos patas en A y una viga larga arriba.","Une las A con la viga usando tornillos pasados.","Pon armellas en los extremos de la viga.","Cuelga la hamaca con cadena ajustable.","Prueba sentándote despacio, con alguien cerca.","Ajusta la altura hasta quedar a 45 cm del suelo."],
+ tools:"Serrucho, taladro, llaves, lija",time:"3 horas",diff:"Media",medidas:"Largo 3.20 m · alto 1.50 m",
+ safety:"Prueba el peso poco a poco y revisa que la madera no esté cuarteada."},
+{key:"juguete",words:["juguete casero","juego para ninos","juego para niños","alcancia","alcancía","trompo","papalote"],icon:"🪁",color:"#f76707",
+ title:"Juguete casero divertido y seguro",desc:"Un juguete hecho en casa con materiales reciclados, bonito para regalar o vender en la escuela y el barrio.",
+ mats:[["Cartón grueso o madera delgada",45],["Pinturas de colores",50],["Pegamento no tóxico",30],["Palitos, tapas y material reciclado",25],["Etiqueta con tu nombre",15]],
+ steps:["Dibuja el juguete en papel con medidas.","Recorta las piezas y lija o forra los bordes.","Arma y pega dejando secar bien.","Pinta con colores fuertes y deja secar un día.","Pruébalo con un niño acompañado y corrige lo que falle.","Pon tu etiqueta: así empieza tu marca."],
+ tools:"Tijeras, pegamento, brochas",time:"1 a 2 horas",diff:"Fácil",medidas:"20 a 30 cm, tamaño de mano",
+ safety:"Sin piezas chicas que se desprendan si es para menores de 3 años."},
 {key:"generic",words:[],icon:"💡",color:"#0b7285",
  title:"Invento modular a tu medida",desc:"Convertimos tu idea en un prototipo sencillo por módulos: primero la base, luego la pieza que hace el trabajo y al final el acabado bonito para venderlo.",
  mats:[["Base de madera o plástico resistente",90],["Piezas principales según tu idea",120],["Tornillos, cinchos y pegamento",45],["Pintura o vinil de color",50],["Etiqueta con tu nombre o logo",20]],
@@ -418,12 +617,17 @@ const VERSIONES={
  barata:{label:"🪙 Barata",factor:.65,mult:2.0,nota:"Lo esencial, gastando poquito"},
  normal:{label:"💵 Normal",factor:1,mult:2.2,nota:"Buen equilibrio precio-calidad"},
  premium:{label:"💎 Premium",factor:1.8,mult:2.4,nota:"Mejor acabado, se vende más caro"}};
-const AJUSTES={barato:{factor:.8,nota:"Versión ahorradora: materiales más económicos"},bonito:{factor:1.15,extra:["Pintura y acabado bonito",45],nota:"Con acabado bonito para que se vea pro"},fuerte:{factor:1.25,extra:["Refuerzos y tornillos extra",60],nota:"Reforzado para que dure más"}};
+const AJUSTES={barato:{factor:.8,nota:"Versión ahorradora: materiales más económicos"},bonito:{factor:1.15,extra:["Pintura y acabado bonito",45],nota:"Con acabado bonito para que se vea pro"},fuerte:{factor:1.25,extra:["Refuerzos y tornillos extra",60],nota:"Reforzado para que dure más"},
+ lluvia:{factor:1.12,extra:["Impermeabilizante y sellador",55],nota:"Protegido contra lluvia y humedad"},
+ grande:{factor:1.35,extra:["Material extra para hacerlo más grande",80],nota:"Versión más grande"},
+ chico:{factor:.75,nota:"Versión más chica y económica"},
+ rapido:{factor:1.08,extra:["Piezas listas para armar rápido",40],nota:"Armado rápido, sin complicaciones"}};
 function calcular(a,version){
  const v=VERSIONES[version||a.version||"normal"];
  const aj=a.ajuste?AJUSTES[a.ajuste]:null;
  const f=v.factor*(aj?aj.factor:1);
- const mats=(a.baseMats||a.mats).map(([n,p])=>[n,Math.max(10,Math.round(p*f/5)*5)]);
+ const propios=preciosPropios();
+ const mats=(a.baseMats||a.mats).map(([n,p])=>[n,Math.max(10,Math.round((propios[n]||p)*f/5)*5)]);
  if(aj&&aj.extra)mats.push([aj.extra[0],aj.extra[1]]);
  const costo=mats.reduce((x,m)=>x+m[1],0);
  const gasto=mats.reduce((x,m,i)=>x+((a.tengo&&a.tengo[i])?0:m[1]),0);
@@ -441,10 +645,16 @@ function generar(){
  if(idea.length<8){toast("Cuéntame tu idea con unas palabritas más 🙏");$("#idea").focus();return}
  const uso=$("#uso").value, pres=$("#presupuesto").value;
  const cat=detectar(idea,uso);
- actual={id:Date.now(),idea,nombre:cat.title,desc:cat.desc,icon:cat.icon,color:cat.color,
-  baseMats:cat.mats,mats:cat.mats,version:pres==="barato"?"barata":pres==="alto"?"premium":"normal",
-  ajuste:"",tengo:[],comprado:[],pasosHechos:[],
-  steps:cat.steps,tools:cat.tools,time:cat.time,diff:cat.diff,medidas:cat.medidas,safety:cat.safety,
+ const preg=leerPreguntas();
+ const adapt=aplicarPreguntas(cat,preg);
+ const ancho=+($("#medAncho").value||0), alto=+($("#medAlto").value||0);
+ actual={id:Date.now(),idea,nombre:cat.title,desc:cat.desc+adapt.descExtra,icon:cat.icon,color:cat.color,
+  baseMats:adapt.mats,mats:adapt.mats,version:pres==="barato"?"barata":pres==="alto"?"premium":"normal",
+  ajuste:"",tengo:[],comprado:[],pasosHechos:[],preguntas:preg,
+  foto:fotoActual||"",anchoCm:ancho||0,altoCm:alto||0,
+  steps:adapt.steps,tools:adapt.tools,time:cat.time,diff:cat.diff,
+  medidas:(ancho&&alto)?("Tu lugar: "+ancho+" cm de ancho × "+alto+" cm de alto · "+cat.medidas):cat.medidas,
+  safety:adapt.safety,
   fecha:new Date().toLocaleDateString("es-MX")};
  const c=calcular(actual);actual.costo=c.costo;actual.precio=c.precio;actual.ganancia=c.ganancia;actual.anuncio=textosVenta(actual,c).wa;
  vista="dibujo";ventaTab="wa";render();
@@ -547,6 +757,7 @@ function render(){
  <h2>${a.icon} ${a.nombre}</h2>
  <p class="muted" style="margin-top:0">Tu idea: “${a.idea}”</p>
  <p>${a.desc}</p>
+ ${a.foto?`<div class="fotoWrap"><img class="fotoPrev" src="${a.foto}" alt="Foto de tu lugar o materiales">${(a.anchoCm&&a.altoCm)?`<span class="fotoMed">📏 Tu lugar: ${a.anchoCm} × ${a.altoCm} cm</span>`:""}</div><p class="muted" style="font-size:14px">📸 Tu foto se queda en este celular. El plano usa tus medidas.</p>`:""}
  <div class="meta"><span>⏱️ ${a.time}</span><span>🎚️ ${a.diff}</span><span>🧰 ${a.tools}</span></div>
  <h3>🪙💵💎 Elige tu versión</h3>
  <div class="versions">${Object.keys(VERSIONES).map(k=>{const vc=calcular(a,k);return `
@@ -559,11 +770,20 @@ function render(){
    <button data-aj="bonito" class="${a.ajuste==="bonito"?"on":""}">✨ Más bonito</button>
    <button data-aj="fuerte" class="${a.ajuste==="fuerte"?"on":""}">💪 Más fuerte</button>
  </div>
+ <div class="row" style="margin-top:10px">
+   <input id="ajusteTexto" class="fullin" placeholder="Pídeme un cambio: «que aguante lluvia», «más barato»...">
+   <button class="mic" id="ajusteMic" title="Pedir cambio por voz" aria-label="Pedir cambio por voz">🎤</button>
+ </div>
+ <button class="btn2" id="ajusteBtn">🪄 Aplicar cambio</button>
  <div class="toggle">
    <button id="vDibujo" class="${vista==="dibujo"?"on":""}">🎨 Dibujo</button>
-   <button id="vPlano" class="${vista==="plano"?"on":""}">📐 Plano sencillo</button>
+   <button id="vPlano" class="${vista==="plano"?"on":""}">📐 Plano</button>
+   <button id="v3d" class="${vista==="3d"?"on":""}">🔄 Vista 3D</button>
  </div>
- <div class="drawing">${svgDibujo(a)}</div>
+ ${vista==="3d"?`<canvas id="canvas3d" width="400" height="320"></canvas>
+ <p class="muted" style="font-size:14.5px;margin:6px 0 0">Arrastra con el dedo para girar tu invento. Los números son las piezas de la lista.</p>
+ <button class="btn2" id="explotaBtn">${explota3d?"🧩 Juntar piezas":"💥 Separar piezas"}</button>`
+ :`<div class="drawing">${svgDibujo(a)}</div>`}
  ${guiaVisual(a)}
  <h3>🛒 Lista de compras para la ferretería</h3>
  <p class="muted" style="margin-top:0;font-size:14.5px">Marca lo que compres. Si ya tienes algo en casa, toca “Ya lo tengo” y tu gasto baja.</p>
@@ -578,8 +798,17 @@ function render(){
  ${c.ahorro>0?`<p style="color:var(--ok);font-weight:800;margin:4px 0 0">🎉 Ahorras ${money(c.ahorro)} con lo que ya tienes</p>`:""}
  <button class="btn2" id="shopWaBtn">💬 Mandar mi lista por WhatsApp</button>
  <h3>🔩 Pasos para construirlo</h3>
+ <div class="magic">
+   <button id="vozPasos">🔊 Escuchar pasos</button>
+   <button id="vozAnterior">⏮️ Anterior</button>
+   <button id="vozSiguiente">⏭️ Siguiente</button>
+ </div>
+ <div class="row">
+   <button class="btn2" id="vozComando">🎤 Decir «siguiente»</button>
+   <button class="btn2" id="vozDetener">⏹️ Detener voz</button>
+ </div>
  <div class="progress"><i id="progBar"></i></div>
- <ol class="pasos">${a.steps.map((s,i)=>`<li class="${a.pasosHechos[i]?"done":""}"><input type="checkbox" class="pasoCheck" data-i="${i}" ${a.pasosHechos[i]?"checked":""}><span>${s}</span></li>`).join("")}</ol>
+ <ol class="pasos">${a.steps.map((s,i)=>`<li data-paso="${i}" class="${a.pasosHechos[i]?"done":""} ${i===pasoActual?"hablando":""}"><input type="checkbox" class="pasoCheck" data-i="${i}" ${a.pasosHechos[i]?"checked":""}><span>${s}</span></li>`).join("")}</ol>
  <div class="warn">⚠️ <b>Seguridad:</b> ${a.safety}</div>
  <h3>💰 Precio sugerido para venderlo</h3>
  <div class="money">
@@ -603,6 +832,10 @@ function render(){
    <button class="btn2" id="copyBtn">📋 Copiar anuncio</button>
    <button class="btn2" id="saveBtn">💾 Guardar invento</button>
  </div>
+ <div class="row">
+   <button class="btn2" id="vitrinaBtn">🏪 Publicar en vitrina</button>
+   <button class="btn2" id="pedidoBtn">💼 Crear pedido</button>
+ </div>
  <h3>🧮 Si vendes varios, ganas…</h3>
  <table>
    <tr><td>1 pieza</td><td>${money(c.ganancia)}</td></tr>
@@ -619,6 +852,25 @@ function render(){
  document.querySelectorAll("[data-vt]").forEach(b=>b.onclick=()=>{ventaTab=b.dataset.vt;render()});
  $("#vDibujo").onclick=()=>{vista="dibujo";render()};
  $("#vPlano").onclick=()=>{vista="plano";render()};
+ const b3=$("#v3d");if(b3)b3.onclick=()=>{vista="3d";render()};
+ if(vista==="3d")iniciar3d(a);
+ const ex=$("#explotaBtn");if(ex)ex.onclick=()=>{explota3d=!explota3d;render()};
+ $("#ajusteBtn").onclick=()=>aplicarAjusteTexto($("#ajusteTexto").value);
+ $("#ajusteTexto").addEventListener("keydown",e=>{if(e.key==="Enter")aplicarAjusteTexto(e.target.value)});
+ $("#ajusteMic").onclick=()=>escucharTexto(t=>{$("#ajusteTexto").value=t;aplicarAjusteTexto(t)});
+ $("#vozPasos").onclick=()=>hablarPaso(0);
+ $("#vozSiguiente").onclick=()=>hablarPaso(Math.min(a.steps.length-1,pasoActual+1));
+ $("#vozAnterior").onclick=()=>hablarPaso(Math.max(0,pasoActual-1));
+ $("#vozDetener").onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel();toast("Voz detenida ⏹️")};
+ $("#vozComando").onclick=()=>escucharTexto(t=>{
+   const x=t.toLowerCase();
+   if(x.includes("siguiente"))hablarPaso(Math.min(a.steps.length-1,pasoActual+1));
+   else if(x.includes("anterior")||x.includes("atrás")||x.includes("atras"))hablarPaso(Math.max(0,pasoActual-1));
+   else if(x.includes("repite")||x.includes("otra vez"))hablarPaso(pasoActual);
+   else toast("Di «siguiente», «anterior» o «repite» 🎤");
+ });
+ $("#vitrinaBtn").onclick=()=>{guardar();publicarEnVitrina(a,a.precio);cambiarTab("vitrina")};
+ $("#pedidoBtn").onclick=()=>{cambiarTab("negocio");$("#pedInvento").value=a.nombre;$("#pedPrecio").value=a.precio||"";$("#pedCliente").focus()};
  document.querySelectorAll(".tengo").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;a.tengo[i]=!a.tengo[i];render()});
  document.querySelectorAll(".compCheck").forEach(ch=>ch.onchange=()=>{a.comprado[+ch.dataset.i]=ch.checked;ch.closest(".shop-row").classList.toggle("done",ch.checked)});
  const updProg=()=>{const all=document.querySelectorAll(".pasoCheck"),done=[...all].filter(x=>x.checked).length;$("#progBar").style.width=(done/all.length*100)+"%"};
@@ -731,8 +983,11 @@ function pintarGuardados(){
  });
 }
 function cambiarTab(tab){
- ["crear","mis","precios","ayuda"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
+ ["crear","mis","vitrina","negocio","precios","ayuda"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==tab));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+ if(tab==="vitrina")pintarVitrina();
+ if(tab==="negocio")pintarNegocio();
+ if(tab==="precios")pintarPrecios();
  window.scrollTo({top:0});
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>cambiarTab(b.dataset.tab));
@@ -775,7 +1030,7 @@ function migrarInventos(){
 function entrarComo(user){
  const users=leerUsuarios();users[user.id]=user;guardarUsuarios(users);
  localStorage.setItem("ti_session",user.id);
- pintarPerfil();pintarGuardados();cerrarLogin();
+ pintarPerfil();pintarGuardados();pintarVitrina();pintarNegocio();pintarPrecios();cerrarLogin();
  toast("¡Hola, "+user.name+"! Tus inventos te esperan 🎉");
 }
 function pintarPerfil(){
@@ -921,10 +1176,338 @@ $("#importFile").onchange=e=>{
  });
  e.target.value="";
 };
+
+/* ---------- v3.0 MEGA: cerebro, foto, 3D, voz, vitrina, negocio, precios ---------- */
+let fotoActual="", pasoActual=0, explota3d=false, angulo3d=0.7;
+function leerPreguntas(){
+ const tools=[...document.querySelectorAll("#qTools input:checked")].map(x=>x.value);
+ return {lugar:$("#qLugar")?$("#qLugar").value:"interior",
+         para:$("#qPara")?$("#qPara").value:"yo",tools};
+}
+function aplicarPreguntas(cat,preg){
+ let mats=cat.mats.map(m=>[m[0],m[1]]), steps=[...cat.steps], tools=cat.tools, safety=cat.safety, descExtra="";
+ if(preg.lugar==="exterior"||preg.lugar==="ambos"){
+   mats.push(["Impermeabilizante y sellador para exterior",55]);
+   steps.push("Sella todas las uniones contra la lluvia y revisa después de la primera tormenta.");
+   descExtra+=" Pensado para aguantar sol y lluvia de Tampico.";
+ }else{
+   steps.push("Déjalo en un lugar ventilado y lejos de humedad de la pared.");
+ }
+ if(preg.para==="ninos"){
+   mats.push(["Protectores suaves para esquinas",35]);
+   safety+=" Para niños: sin filos, sin piezas chicas sueltas y siempre con un adulto cerca.";
+   descExtra+=" Con bordes seguros para niños.";
+ }
+ if(preg.para==="cliente"){
+   mats.push(["Empaque y etiqueta con tu marca",30]);
+   steps.push("Empácalo bonito con tu etiqueta: así se ve profesional al entregar.");
+ }
+ if(preg.tools.includes("ninguna")||(!preg.tools.includes("taladro")&&!preg.tools.includes("serrucho"))){
+   tools="Tijeras, cinta, pegamento y lo que tengas en casa (sin taladro)";
+   steps.push("Como no tienes taladro, pide en la ferretería que te corten las piezas a la medida.");
+ }
+ if(preg.tools.includes("costura"))steps.push("Con tu costura puedes hacerle una funda o bolsa para guardarlo bonito.");
+ return {mats,steps,tools,safety,descExtra};
+}
+function interpretarAjuste(texto){
+ const t=(texto||"").toLowerCase();
+ if(/lluvia|agua|humedad|moj/.test(t))return "lluvia";
+ if(/barat|econ|ahorr/.test(t))return "barato";
+ if(/fuerte|resist|dure|duro/.test(t))return "fuerte";
+ if(/bonit|bonito|color|pro\b/.test(t))return "bonito";
+ if(/grande|mayor|amplio/.test(t))return "grande";
+ if(/chico|peque|mini/.test(t))return "chico";
+ if(/r[aá]pido|facil|fácil|sencillo/.test(t))return "rapido";
+ return "";
+}
+function aplicarAjusteTexto(texto){
+ if(!actual)return;
+ const aj=interpretarAjuste(texto);
+ if(!aj){toast("Prueba decir: más barato, que aguante lluvia, más fuerte, más grande 🙏");return}
+ actual.ajuste=aj;render();
+ toast("¡Listo! "+AJUSTES[aj].nota+" 🪄");
+}
+function escucharTexto(cb){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("Tu celular no dejó usar el micrófono aquí; escríbelo 🙏");return}
+ const r=new SR();r.lang="es-MX";r.interimResults=false;toast("Te escucho 🎤");
+ r.onresult=e=>cb(e.results[0][0].transcript);
+ r.onerror=()=>toast("No te escuché bien; inténtalo otra vez 🙏");
+ r.start();
+}
+/* Foto del lugar/materiales: se queda en el celular */
+const fotoInputEl=$("#fotoInput");
+if(fotoInputEl)fotoInputEl.onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{
+   const esc2=Math.min(1,900/Math.max(img.width,img.height));
+   const cv=document.createElement("canvas");
+   cv.width=Math.round(img.width*esc2);cv.height=Math.round(img.height*esc2);
+   cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+   fotoActual=cv.toDataURL("image/jpeg",0.82);
+   const prev=$("#fotoPrev");prev.src=fotoActual;prev.classList.remove("hidden");
+   actualizarFotoMed();URL.revokeObjectURL(url);
+   toast("Foto lista 📸 Se queda en tu celular");
+ };
+ img.src=url;
+};
+function actualizarFotoMed(){
+ const an=+($("#medAncho").value||0),al=+($("#medAlto").value||0),m=$("#fotoMed");
+ if(an&&al){m.textContent="📏 "+an+" × "+al+" cm";m.classList.remove("hidden")}
+ else m.classList.add("hidden");
+}
+["medAncho","medAlto"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=actualizarFotoMed});
+/* Vista 3D giratoria con canvas */
+function iniciar3d(a){
+ const cv=$("#canvas3d");if(!cv)return;
+ const dibujar=()=>dibujar3d(cv,a);
+ dibujar();
+ let arrastrando=false,ultX=0;
+ cv.onpointerdown=e=>{arrastrando=true;ultX=e.clientX;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!arrastrando)return;angulo3d+=(e.clientX-ultX)*0.02;ultX=e.clientX;dibujar()};
+ cv.onpointerup=()=>arrastrando=false;
+ cv.onpointercancel=()=>arrastrando=false;
+}
+function dibujar3d(cv,a){
+ const x=cv.getContext("2d"),W=cv.width,H=cv.height;
+ x.clearRect(0,0,W,H);
+ const mats=((a.mats&&a.mats.length?a.mats:a.baseMats)||[]).slice(0,5);
+ const colores=[a.color||"#0b7285","#fab005","#37b24d","#fd7e14","#9775fa"];
+ const cos=Math.cos(angulo3d),sin=Math.sin(angulo3d);
+ const proy=(px,py,pz)=>[W/2+(px*cos-py*sin)*1.05, H-70+(px*sin+py*cos)*0.42-pz];
+ const caja=(cx,cy,cz,w,d,h,color,num)=>{
+   const v=[[-w,-d,0],[w,-d,0],[w,d,0],[-w,d,0],[-w,-d,h],[w,-d,h],[w,d,h],[-w,d,h]]
+     .map(q=>proy(cx+q[0],cy+q[1],cz+q[2]));
+   const caras=[[0,1,2,3,"#00000022"],[0,1,5,4,color],[1,2,6,5,color],[2,3,7,6,color],[3,0,4,7,color],[4,5,6,7,"#ffffff55"]];
+   caras.forEach((c,i)=>{
+     x.beginPath();c.slice(0,4).forEach((vi,j)=>j?x.lineTo(v[vi][0],v[vi][1]):x.moveTo(v[vi][0],v[vi][1]));
+     x.closePath();x.fillStyle=i===0?"#00000018":c[4];x.globalAlpha=i>0&&i<5?0.82:1;x.fill();
+     x.globalAlpha=1;x.strokeStyle="#17323b";x.lineWidth=1.6;x.stroke();
+   });
+   const t=proy(cx,cy,cz+h+16);
+   x.fillStyle="#fab005";x.beginPath();x.arc(t[0],t[1],13,0,7);x.fill();
+   x.strokeStyle="#17323b";x.stroke();
+   x.fillStyle="#5c3d00";x.font="bold 14px system-ui";x.textAlign="center";
+   x.fillText(String(num),t[0],t[1]+5);
+ };
+ let z=0;
+ mats.forEach((m,i)=>{
+   const w=86-i*9,d=62-i*6,h=34+(i%2)*10;
+   const sep=explota3d?i*34:0;
+   caja(explota3d?(i-2)*26:0,0,z+sep,w,d,h,colores[i%colores.length],i+1);
+   z+=h+4;
+ });
+ x.fillStyle="#17323b";x.font="bold 17px system-ui";x.textAlign="center";
+ x.fillText(a.icon+" "+a.nombre,W/2,30);
+ x.font="13px system-ui";x.fillStyle="#5b737c";
+ x.fillText(mats.map((m,i)=>(i+1)+" "+m[0].split("(")[0].trim()).join(" · ").slice(0,86),W/2,H-14);
+}
+/* Voz que acompaña */
+function hablarPaso(i){
+ if(!actual||!actual.steps.length)return;
+ pasoActual=Math.max(0,Math.min(actual.steps.length-1,i));
+ document.querySelectorAll("ol.pasos li").forEach(li=>{
+   const on=+li.dataset.paso===pasoActual;
+   li.classList.toggle("hablando",on);
+   if(on)li.scrollIntoView({behavior:"smooth",block:"center"});
+ });
+ if(!window.speechSynthesis){toast("Tu celular no tiene voz aquí; sigue el paso marcado 🔊");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance("Paso "+(pasoActual+1)+". "+actual.steps[pasoActual]);
+ u.lang="es-MX";u.rate=0.95;
+ const voces=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("es"));
+ if(voces.length)u.voice=voces[0];
+ speechSynthesis.speak(u);
+}
+/* Vitrina local + ranking + reto semanal */
+function leerVitrina(){try{return JSON.parse(localStorage.getItem("ti_vitrina")||"[]")}catch(e){return[]}}
+function guardarVitrina(v){localStorage.setItem("ti_vitrina",JSON.stringify(v))}
+function publicarVitrinaData(lista,item){
+ if(lista.some(x=>x.inventoId===item.inventoId&&x.autorId===item.autorId))return {lista,ya:true};
+ return {lista:[item,...lista],ya:false};
+}
+function publicarEnVitrina(a,precio){
+ const u=usuarioActual();
+ const item={id:Date.now(),inventoId:a.id,nombre:a.nombre,icon:a.icon,desc:a.desc,
+   precio:Math.max(1,Math.round(precio||a.precio||100)),autor:u.name,autorId:u.id,favs:[],
+   fecha:new Date().toLocaleDateString("es-MX")};
+ const r=publicarVitrinaData(leerVitrina(),item);
+ guardarVitrina(r.lista);pintarVitrina();
+ toast(r.ya?"Ese invento ya está en tu vitrina 🏪":"¡Publicado en tu vitrina! 🏪🎉");
+}
+const RETOS_SEMANA=[
+"Semana del agua: inventa algo para ahorrar o captar agua en casa.",
+"Semana de vender: inventa un producto de menos de $200 para tu puesto.",
+"Semana de mascotas: inventa algo que cuide a tu perro o gato.",
+"Semana reciclaje: inventa algo útil solo con botellas y cartón.",
+"Semana fresca: inventa algo contra el calor sin gastar mucha luz.",
+"Semana escuela: inventa un juguete o útil escolar para vender.",
+"Semana patio: inventa sombra, huerto o tendedero para tu casa.",
+"Semana segura: inventa algo que cuide tu puerta, bici o negocio."];
+function retoSemanaActual(fecha){
+ const d=fecha||new Date();
+ const semana=Math.floor((d-new Date(d.getFullYear(),0,1))/6048e5);
+ return RETOS_SEMANA[semana%RETOS_SEMANA.length];
+}
+function rankingData(){
+ const users=leerUsuarios();const filas=[];
+ const ids=new Set(["guest",...Object.keys(users)]);
+ ids.forEach(id=>{
+   let list=[];try{list=JSON.parse(localStorage.getItem("ti_inventos_"+id)||"[]")}catch(e){}
+   const u=users[id]||{name:"Invitado",avatar:"👋"};
+   const puntos=list.length*10+list.filter(a=>a.fav).length*5+list.filter(a=>a.estado==="vendido").length*25;
+   filas.push({id,name:u.name,avatar:u.avatar||"💡",puntos,inventos:list.length});
+ });
+ return filas.sort((a,b)=>b.puntos-a.puntos);
+}
+function pintarVitrina(){
+ const sel=$("#vitSelect");if(!sel)return;
+ const guardados=leerGuardados();
+ sel.innerHTML=guardados.length?guardados.map(a=>`<option value="${a.id}">${a.icon} ${esc(a.nombre)} · ${money(a.precio||0)}</option>`).join("")
+   :'<option value="">Primero guarda un invento en Mis inventos</option>';
+ const u=usuarioActual(),lista=leerVitrina();
+ $("#vitLista").innerHTML=lista.length?lista.map(v=>`<div class="vit-item">
+   <b>${v.icon} ${esc(v.nombre)}</b> · <span style="color:var(--teal);font-weight:900">${money(v.precio)}</span><br>
+   <span class="muted">Por ${esc(v.autor)} · ${v.fecha} · ❤️ ${(v.favs||[]).length}</span>
+   <p style="margin:6px 0">${esc(v.desc||"")}</p>
+   <div class="saved-actions">
+   <button data-vit="fav" data-id="${v.id}">${(v.favs||[]).includes(u.id)?"❤️ Te gusta":"🤍 Me gusta"}</button>
+   <button data-vit="wa" data-id="${v.id}">💬 Compartir por WhatsApp</button>
+   ${v.autorId===u.id?`<button data-vit="del" data-id="${v.id}">🗑️ Quitar</button>`:""}
+   </div></div>`).join("")
+   :'<p class="muted">Tu vitrina está vacía. Publica tu primer invento y compártelo. 🏪</p>';
+ document.querySelectorAll("[data-vit]").forEach(b=>b.onclick=()=>{
+   const v=lista.find(x=>x.id==b.dataset.id);if(!v)return;
+   if(b.dataset.vit==="fav"){
+     v.favs=v.favs||[];const i=v.favs.indexOf(u.id);
+     if(i>=0)v.favs.splice(i,1);else v.favs.push(u.id);
+     guardarVitrina(lista);pintarVitrina();
+   }
+   if(b.dataset.vit==="del"){guardarVitrina(lista.filter(x=>x.id!==v.id));pintarVitrina();toast("Quitado de la vitrina 🗑️")}
+   if(b.dataset.vit==="wa"){
+     const txt="🏪 "+v.icon+" "+v.nombre+" — "+money(v.precio)+"\n"+(v.desc||"")+"\nHecho a mano en Tampico. Pide el tuyo por mensaje 📲";
+     window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+   }
+ });
+ $("#retoSemanal").textContent=retoSemanaActual();
+ const rk=rankingData();
+ $("#rankingLista").innerHTML=rk.map((r,i)=>`<div class="precio-row"><span>${["🥇","🥈","🥉"][i]||"⭐"} ${r.avatar} <b>${esc(r.name)}</b> · ${r.inventos} inventos</span><b>${r.puntos} pts</b></div>`).join("");
+}
+const vitPubBtn=$("#vitPublicar");
+if(vitPubBtn)vitPubBtn.onclick=()=>{
+ const id=$("#vitSelect").value;
+ const a=leerGuardados().find(x=>x.id==id);
+ if(!a){toast("Primero crea y guarda un invento 💡");return}
+ publicarEnVitrina(a,+($("#vitPrecio").value||a.precio||0));
+};
+const retoSemBtn=$("#retoSemanalBtn");
+if(retoSemBtn)retoSemBtn.onclick=()=>{$("#idea").value=retoSemanaActual();cambiarTab("crear");generar()};
+/* Modo negocio */
+function clavePedidos(){return "ti_pedidos_"+usuarioActual().id}
+function leerPedidos(){try{return JSON.parse(localStorage.getItem(clavePedidos())||"[]")}catch(e){return[]}}
+function guardarPedidos(p){localStorage.setItem(clavePedidos(),JSON.stringify(p))}
+function resumenNegocio(pedidos,hoy){
+ const d=hoy||new Date(),mes=d.getMonth(),anio=d.getFullYear();
+ const delMes=pedidos.filter(p=>{const f=new Date(p.fechaISO||p.fecha);return f.getMonth()===mes&&f.getFullYear()===anio});
+ return {
+  ventas:delMes.filter(p=>p.estado==="entregado"||p.estado==="pagado").reduce((t,p)=>t+(+p.precio||0),0),
+  anticipos:delMes.reduce((t,p)=>t+(+p.anticipo||0),0),
+  pendientes:pedidos.filter(p=>p.estado==="pendiente"||p.estado==="proceso").length,
+  clientes:new Set(pedidos.map(p=>(p.cliente||"").trim().toLowerCase()).filter(Boolean)).size};
+}
+function pintarNegocio(){
+ const listaEl=$("#pedLista");if(!listaEl)return;
+ const pedidos=leerPedidos(),r=resumenNegocio(pedidos);
+ $("#negVentas").textContent=money(r.ventas);
+ $("#negAnticipos").textContent=money(r.anticipos);
+ $("#negPendientes").textContent=r.pendientes;
+ $("#negClientes").textContent=r.clientes;
+ const estados={pendiente:"⏳ Pendiente",proceso:"🛠️ En proceso",entregado:"✅ Entregado",pagado:"💰 Pagado"};
+ listaEl.innerHTML=pedidos.length?pedidos.map(p=>`<div class="ped-item">
+   <b>${esc(p.invento)}</b> para ${esc(p.cliente)}<br>
+   <span class="muted">${p.fecha} · Precio ${money(p.precio)} · Anticipo ${money(p.anticipo)} · Falta ${money(Math.max(0,p.precio-p.anticipo))}</span>
+   <div class="saved-actions">
+   <select data-ped="${p.id}">${Object.keys(estados).map(k=>`<option value="${k}" ${p.estado===k?"selected":""}>${estados[k]}</option>`).join("")}</select>
+   <button data-peddel="${p.id}">🗑️ Borrar</button>
+   <button data-pedwa="${p.id}">💬 Avisar por WhatsApp</button>
+   </div></div>`).join("")
+   :'<p class="muted">Todavía no tienes pedidos. Cuando alguien te encargue un invento, apúntalo aquí. 💼</p>';
+ listaEl.querySelectorAll("[data-ped]").forEach(sel=>sel.onchange=()=>{
+   const p=pedidos.find(x=>x.id==sel.dataset.ped);if(!p)return;
+   p.estado=sel.value;guardarPedidos(pedidos);pintarNegocio();
+   if(sel.value==="pagado")toast("¡Pedido pagado! 💰🎉");
+ });
+ listaEl.querySelectorAll("[data-peddel]").forEach(b=>b.onclick=()=>{
+   if(!confirm("¿Borrar este pedido?"))return;
+   guardarPedidos(pedidos.filter(x=>x.id!=b.dataset.peddel));pintarNegocio();
+ });
+ listaEl.querySelectorAll("[data-pedwa]").forEach(b=>b.onclick=()=>{
+   const p=pedidos.find(x=>x.id==b.dataset.pedwa);if(!p)return;
+   const txt="Hola "+p.cliente+" 👋 Tu pedido de "+p.invento+" va en estado: "+estados[p.estado]+". Precio "+money(p.precio)+", anticipo "+money(p.anticipo)+", falta "+money(Math.max(0,p.precio-p.anticipo))+". ¡Gracias por tu confianza!";
+   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+ });
+ const porCliente={};
+ pedidos.forEach(p=>{const k=p.cliente;porCliente[k]=porCliente[k]||{n:0,total:0};porCliente[k].n++;porCliente[k].total+=+p.precio||0});
+ const clientes=Object.keys(porCliente);
+ $("#cliLista").innerHTML=clientes.length?clientes.map(c=>`<div class="precio-row"><span>👤 <b>${esc(c)}</b> · ${porCliente[c].n} pedidos</span><b>${money(porCliente[c].total)}</b></div>`).join("")
+   :'<p class="muted">Tus clientes aparecerán aquí cuando registres pedidos.</p>';
+}
+const pedBtn=$("#pedAgregar");
+if(pedBtn)pedBtn.onclick=()=>{
+ const cliente=$("#pedCliente").value.trim(),invento=$("#pedInvento").value.trim();
+ if(cliente.length<2||invento.length<2){toast("Escribe cliente e invento 🙏");return}
+ const fechaVal=$("#pedFecha").value||new Date().toISOString().slice(0,10);
+ const pedidos=leerPedidos();
+ pedidos.unshift({id:Date.now(),cliente,invento,
+   precio:Math.max(0,+$("#pedPrecio").value||0),
+   anticipo:Math.max(0,+$("#pedAnticipo").value||0),
+   fecha:new Date(fechaVal+"T12:00:00").toLocaleDateString("es-MX"),
+   fechaISO:fechaVal,estado:$("#pedEstado").value});
+ guardarPedidos(pedidos);pintarNegocio();
+ $("#pedCliente").value="";$("#pedInvento").value="";$("#pedPrecio").value="";$("#pedAnticipo").value="";
+ toast("Pedido guardado 💼");
+};
+/* Precios de mi ferretería */
+function preciosPropios(){try{return JSON.parse(localStorage.getItem("ti_precios_"+usuarioActual().id)||"{}")}catch(e){return{}}}
+function catalogoMateriales(){
+ const vistos=new Map();
+ CATS.forEach(c=>c.mats.forEach(m=>{if(!vistos.has(m[0]))vistos.set(m[0],m[1])}));
+ if(actual&&(actual.baseMats||actual.mats))(actual.baseMats||actual.mats).forEach(m=>{if(!vistos.has(m[0]))vistos.set(m[0],m[1])});
+ return [...vistos.entries()].slice(0,36);
+}
+function pintarPrecios(){
+ const el=$("#preciosLista");if(!el)return;
+ const propios=preciosPropios();
+ el.innerHTML=catalogoMateriales().map(([n,p])=>`<div class="precio-row">
+   <span>${esc(n)}<br><small class="muted">Referencia: ${money(p)}</small></span>
+   <input type="number" inputmode="numeric" min="0" data-precio="${esc(n)}" value="${propios[n]||""}" placeholder="${p}">
+ </div>`).join("");
+}
+const preciosBtn=$("#preciosGuardar");
+if(preciosBtn)preciosBtn.onclick=()=>{
+ const propios={};
+ document.querySelectorAll("[data-precio]").forEach(inp=>{
+   const v=+inp.value;if(v>0)propios[inp.dataset.precio]=v;
+ });
+ localStorage.setItem("ti_precios_"+usuarioActual().id,JSON.stringify(propios));
+ if(actual)render();
+ toast("Precios de tu ferretería guardados 🏪 Tus costos ya los usan");
+};
+const preciosResetBtn=$("#preciosReset");
+if(preciosResetBtn)preciosResetBtn.onclick=()=>{
+ localStorage.removeItem("ti_precios_"+usuarioActual().id);
+ pintarPrecios();if(actual)render();
+ toast("Volviste a precios de referencia ↩️");
+};
+
 migrarInventos();
 
 pintarPerfil();
 pintarGuardados();
+pintarVitrina();
+pintarNegocio();
+pintarPrecios();
 </script>
 </body>
 </html>

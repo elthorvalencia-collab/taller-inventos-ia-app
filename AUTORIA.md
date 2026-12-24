@@ -16,3 +16,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - v2.1 (23 de diciembre de 2026): acceso con Google encendido, registrado a nombre de Héctor Valencia; privacidad y términos publicados. Facebook pendiente de su sesión.
 
 - v2.2 (2026-12-23): «Entrar con Facebook» encendido (app de Meta registrada a nombre de Héctor Valencia, en revisión para público) y página de eliminación de datos.
+
+- v3.0 MEGA (2026-12-24): cerebro inventor ampliado (27 tipos), preguntas inteligentes, ajustes por texto/voz, foto con medidas, vista 3D giratoria, voz que lee pasos, vitrina local de vecinos con ranking y reto semanal, modo negocio con pedidos/clientes/ganancias y precios de mi ferretería. © 2026 Héctor Valencia.
