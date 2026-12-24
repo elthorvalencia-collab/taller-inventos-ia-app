@@ -22,7 +22,7 @@ jobs:
           mkdir -p android/app/src/main/java/com/hectorvalencia/tallerinventos
           mkdir -p android/app/src/main/res/values android/app/src/main/res/drawable
           mkdir -p android/app/src/main/assets
-          cp index.html icon.svg manifest.webmanifest android/app/src/main/assets/
+          cp index.html hv-intro.js icon.svg manifest.webmanifest android/app/src/main/assets/
           cat > android/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -41,8 +41,8 @@ jobs:
                   applicationId "com.hectorvalencia.tallerinventos"
                   minSdk 24
                   targetSdk 35
-                  versionCode 8
-                  versionName "3.2"
+                  versionCode 9
+                  versionName "3.3"
               }
               buildTypes { release { minifyEnabled false } }
               compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -106,10 +106,10 @@ jobs:
         run: cd android && gradle assembleDebug --no-daemon
       - name: Preparar descarga
         run: cp android/app/build/outputs/apk/debug/app-debug.apk taller-inventos-ia.apk
-      - name: Publicar descarga v3.2
+      - name: Publicar descarga v3.3
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.2
-          name: Taller de Inventos IA v3.2
+          tag_name: v3.3
+          name: Taller de Inventos IA v3.3
           body: "Descarga para Android. © 2026 Héctor Valencia. Todos los derechos reservados."
           files: taller-inventos-ia.apk
