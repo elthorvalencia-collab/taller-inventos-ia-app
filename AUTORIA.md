@@ -20,3 +20,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - v3.0 MEGA (2026-12-24): cerebro inventor ampliado (27 tipos), preguntas inteligentes, ajustes por texto/voz, foto con medidas, vista 3D giratoria, voz que lee pasos, vitrina local de vecinos con ranking y reto semanal, modo negocio con pedidos/clientes/ganancias y precios de mi ferretería. © 2026 Héctor Valencia.
 
 - v3.1 MEGA (2026-12-24): servidor compartido encendido (tablas taller_* en el Supabase existente, sin tocar otras apps): vitrina global, ranking global y sincronización de puntos/perfil, con respaldo local sin internet. © 2026 Héctor Valencia.
+
+- v3.2 MEGA (2026-12-24): panel de dueño 👑 (cuenta de propietario reclamable una sola vez con PIN hasheado, registro cerrado tras el reclamo; anuncio, precios de planes, enlace de pago, transferencia y patrocinador editables solo por el dueño) y botones de pago Vecino/Taller preparados, todo gratis en prueba. © 2026 Héctor Valencia.

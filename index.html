@@ -154,7 +154,7 @@ nav button{font-size:11.5px}
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v3.1 MEGA · ✅ servidor encendido</span></div>
+<span class="badge">🚀 v3.2 MEGA · 👑 dueño y pagos</span></div>
 </div></header>
 
 <div class="wrap">
@@ -164,7 +164,9 @@ nav button{font-size:11.5px}
 <p class="muted" id="profileInfo">Entra con tu cuenta para guardar tus inventos</p>
 <div class="levelbar"><i id="levelFill" style="width:5%"></i></div></div>
 <button class="btn2" id="loginBtn" style="width:auto;padding:12px 16px">👤 Entrar</button>
+<button class="btn2" id="duenoBtn" style="width:auto;padding:12px 14px">👑 Soy el dueño</button>
 </div>
+<div class="card hidden" id="anuncioDueno" style="background:#fff3bf;border:2px solid var(--yellow)"></div>
 
 <!-- CREAR -->
 <section id="tab-crear">
@@ -319,18 +321,23 @@ nav button{font-size:11.5px}
 <h2>💛 Precios justos, poquito a poco</h2>
 <p>Sabemos que en la zona no sobra el dinero. Por eso empezamos <b>barato y claro</b>: primero pruebas gratis, y si te sirve, pagas poquito. Sin letras chicas.</p>
 <div class="plan">
-<b>🌱 Gratis</b><div class="price">$0</div>
+<b>🌱 Gratis</b><div class="price" id="precioGratisTxt">$0</div>
 <ul><li>8 inventos completos al mes</li><li>Dibujo, plano, materiales y pasos</li><li>Guardar tus inventos</li></ul>
 </div>
 <div class="plan hot"><span class="hot-tag">EL FAVORITO</span>
-<b>🏠 Vecino</b><div class="price">$29 <small style="font-size:16px">/mes</small></div>
+<b>🏠 Vecino</b><div class="price" id="precioVecinoTxt">$29 <small style="font-size:16px">/mes</small></div>
 <ul><li>20 inventos completos al mes</li><li>Anuncio listo para vender</li><li>Precio sugerido y ganancia</li><li>Compartir por WhatsApp</li></ul>
+<button class="btn" id="pagarVecino">💳 Pagar Vecino $29</button>
 </div>
 <div class="plan">
-<b>🛠️ Taller</b><div class="price">$59 <small style="font-size:16px">/mes</small></div>
+<b>🛠️ Taller</b><div class="price" id="precioTallerTxt">$59 <small style="font-size:16px">/mes</small></div>
 <ul><li>60 inventos completos al mes</li><li>Todo lo del plan Vecino</li><li>Ideal si vendes seguido</li></ul>
+<button class="btn" id="pagarTaller">💳 Pagar Taller $59</button>
 </div>
-<p class="muted">Ahorita estamos en prueba: <b>todo es gratis</b>. El cobro se activa cuando la app suba a Play Store, y podrás cancelar cuando quieras.</p>
+<p class="muted">Ahorita estamos en prueba: <b>todo es gratis</b>. Cuando el dueño active su enlace de pago, podrás pagar aquí mismo; podrás cancelar cuando quieras.</p>
+<h3>🏦 Pago por transferencia</h3>
+<p id="transferenciaTxt">Datos de transferencia: <b>por confirmar</b>.</p>
+<p class="muted" id="patrocinadorTxt" style="font-size:14.5px"></p>
 </div>
 <div class="card">
 <h2>📈 ¿Y la ganancia?</h2>
@@ -373,13 +380,15 @@ nav button{font-size:11.5px}
 <h3>¿De quién es esta app?</h3>
 <p><b>Taller de Inventos IA</b> es creación de <b>Héctor Valencia</b>, de Tampico, Tamaulipas. © 2026 Héctor Valencia. Todos los derechos reservados: nadie puede copiar el código, el nombre ni el logo, ni vender copias sin su permiso por escrito. Tus inventos guardados son tuyos.</p>
 
-<h3>🚀 ¿Qué trae la v3.1 MEGA?</h3>
+<h3>🚀 ¿Qué trae la v3.2 MEGA?</h3>
+<p>Panel de dueño 👑 para Héctor: anuncio para todos, precios de planes, enlace de pago y datos de transferencia, todo editable solo con su PIN. En <b>Precios</b> ya están los botones de pago; mientras el dueño no ponga su enlace, dicen «Pago en preparación, pronto». En la prueba todo sigue gratis. ✅ Servidor encendido: vitrina y ranking se comparten con todos.</p>
+<h3>¿Y la v3.1?</h3>
 <p>Cerebro inventor con muchos más tipos de invento y preguntas inteligentes, foto de tu lugar con medidas, vista 3D que se gira con el dedo, voz que te lee los pasos, vitrina de vecinos, modo negocio con pedidos y precios de tu ferretería. ✅ Servidor encendido: la vitrina y el ranking ya se comparten con todos; tus inventos guardados siguen en tu celular y sin internet la vitrina local sigue funcionando.</p>
 <button class="btn2" id="ejemploBtn">🎲 Dame una idea de ejemplo</button>
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v3.1 MEGA</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v3.2 MEGA</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -422,11 +431,62 @@ nav button{font-size:11.5px}
 <button class="login-opt" id="googleBtn">🌐 Entrar con Google<small>Con tu cuenta de Google, en un toque.</small></button>
 <button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Con tu nombre y foto de Facebook.</small></button>
 
+<button class="login-opt" id="duenoBtn2">👑 Soy el dueño<small>Solo Héctor Valencia: panel, anuncio, precios y pagos con tu PIN.</small></button>
 <div class="saved-actions" style="margin-top:14px">
 <button id="logoutBtn">🚪 Salir de mi cuenta</button>
 <button id="deleteAccountBtn">🗑️ Borrar mi cuenta de este celular</button>
 <button id="closeLogin">Cerrar</button>
 </div>
+</div></div>
+<div class="modal" id="duenoModal"><div class="sheet">
+<h2>👑 Panel de dueño</h2>
+<div id="duenoReclamo" class="hidden">
+<p><b>Primera vez:</b> crea tu PIN de dueño. En cuanto lo crees, el registro se cierra y nadie más podrá ser administrador.</p>
+<p class="muted">⚠️ Guárdalo bien y no lo compartas con nadie. Sin tu PIN no se puede entrar al panel.</p>
+<input id="duenoPinNuevo" placeholder="Crea tu PIN (4 a 8 números)" inputmode="numeric" maxlength="8" type="password" class="fullin" style="margin:6px 0">
+<input id="duenoPinConfirma" placeholder="Repite tu PIN" inputmode="numeric" maxlength="8" type="password" class="fullin" style="margin:6px 0">
+<button class="btn" id="duenoReclamar">👑 Crear mi cuenta de dueño</button>
+</div>
+<div id="duenoLogin" class="hidden">
+<p class="muted">Escribe tu PIN de dueño para entrar a tu panel.</p>
+<input id="duenoPin" placeholder="Tu PIN de dueño" inputmode="numeric" maxlength="8" type="password" class="fullin" style="margin:6px 0">
+<button class="btn" id="duenoEntrar">👑 Entrar a mi panel</button>
+</div>
+<div id="duenoPanel" class="hidden">
+<p><b>👑 Propietario: Héctor Valencia</b></p>
+<div class="stats">
+<div class="stat"><b id="dstUsuarios">–</b>Usuarios</div>
+<div class="stat"><b id="dstVitrina">–</b>En vitrina</div>
+<div class="stat"><b id="dstRanking">–</b>En ranking</div>
+<div class="stat"><b id="dstLikes">–</b>❤️ Likes</div>
+</div>
+<label for="cfgAnuncio">📣 Anuncio para todos (se muestra en la app)</label>
+<input id="cfgAnuncio" class="fullin" maxlength="300" placeholder="Ej. ¡Ya abrimos! Inventos nuevos cada semana">
+<h3>💛 Precios de planes ($/mes, solo tú los cambias)</h3>
+<div class="formgrid">
+<input id="cfgPrecioGratis" type="number" inputmode="numeric" min="0" placeholder="Gratis $">
+<input id="cfgPrecioVecino" type="number" inputmode="numeric" min="0" placeholder="Vecino $">
+<input id="cfgPrecioTaller" type="number" inputmode="numeric" min="0" placeholder="Taller $">
+</div>
+<label for="cfgEnlacePago">💳 Enlace de pago (Mercado Pago u otro)</label>
+<input id="cfgEnlacePago" class="fullin" maxlength="500" placeholder="Pega aquí tu enlace de cobro https://...">
+<p class="muted" style="font-size:13.5px">Créalo en tu cuenta oficial de Mercado Pago con tu toque seguro. Aquí solo pegas el enlace; nunca pongas contraseñas.</p>
+<label for="cfgTransferencia">🏦 Datos de transferencia</label>
+<input id="cfgTransferencia" class="fullin" maxlength="500" placeholder="por confirmar">
+<p class="muted" style="font-size:13.5px">Solo se muestran si tú los capturas aquí. Déjalo en «por confirmar» mientras tanto.</p>
+<label for="cfgPatrocinador">🤝 Patrocinador</label>
+<input id="cfgPatrocinador" class="fullin" maxlength="200" placeholder="Ej. Ferretería La Esquina">
+<button class="btn" id="cfgGuardar">💾 Guardar cambios</button>
+<h3>🔐 Cambiar mi PIN</h3>
+<div class="formgrid">
+<input id="cfgPinNuevo" placeholder="PIN nuevo" inputmode="numeric" maxlength="8" type="password">
+<input id="cfgPinConfirma" placeholder="Repite el PIN nuevo" inputmode="numeric" maxlength="8" type="password">
+</div>
+<button class="btn2" id="cfgCambiarPin">Cambiar PIN</button>
+<button class="btn2" id="duenoSalir">🚪 Salir del panel</button>
+</div>
+<p class="muted" id="duenoAviso" style="font-size:14px"></p>
+<button class="btn2" id="duenoCerrar">Cerrar</button>
 </div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -1038,7 +1098,7 @@ function pintarPerfil(){
  const puntos=list.length*10+list.filter(a=>a.fav).length*5+list.filter(a=>a.estado==="vendido").length*25;
  const nivel=puntos>=200?"👑 Leyenda":puntos>=100?"🏆 Maestro":puntos>=40?"🛠️ Inventor":"🌱 Aprendiz";
  if(u.photo){$("#profileAvatar").innerHTML='<img src="'+u.photo+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">'}else{$("#profileAvatar").textContent=u.avatar||"💡"}
- $("#profileName").textContent=u.name;
+ $("#profileName").textContent=u.name+(sessionStorage.getItem("ti_dueno")==="1"?" 👑 Propietario":"");
  const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="google"?"🌐 Cuenta de Google":u.type==="facebook"?"📘 Cuenta de Facebook":u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
  $("#profileInfo").textContent=tipo+" · "+nivel+" · "+puntos+" puntos";
  $("#levelFill").style.width=Math.min(100,5+puntos/2)+"%";
@@ -1353,7 +1413,7 @@ async function cargarServidor(){
   if(rr.ok){const d=await rr.json();if(d.length)srvRanking=d.map(x=>({name:x.nombre||"Vecino",avatar:x.avatar||"💡",puntos:x.puntos,inventos:x.inventos}))}
   const u=usuarioActual(),yo=rankingData().find(r=>r.id===u.id);
   if(yo&&u.id!=="guest")srvRPC("taller_guardar_perfil",{p_id:String(u.id),p_nombre:u.name,p_avatar:u.avatar||"💡",
-   p_puntos:yo.puntos,p_inventos:yo.inventos,p_datos:{app:"taller-inventos-ia",v:"3.1"}});
+   p_puntos:yo.puntos,p_inventos:yo.inventos,p_datos:{app:"taller-inventos-ia",v:"3.2"}});
   pintarVitrina();
  }catch(e){/* sin internet: sigue la vitrina local */}
 }
@@ -1539,6 +1599,140 @@ if(preciosResetBtn)preciosResetBtn.onclick=()=>{
  pintarPrecios();if(actual)render();
  toast("Volviste a precios de referencia ↩️");
 };
+
+/* ---------- v3.2: 👑 dueño y pagos ---------- */
+/*DUENO-PURO*/
+function configDefecto(){return {anuncio:"",precio_gratis:0,precio_vecino:29,precio_taller:59,enlace_pago:"",transferencia:"por confirmar",patrocinador:""}}
+function normalizarConfig(c){
+ const d=configDefecto();if(!c||typeof c!=="object")return d;
+ const num=(v,def)=>{const n=Math.round(+v);return isFinite(n)&&n>=0?Math.min(n,100000):def};
+ return {anuncio:String(c.anuncio||"").slice(0,300),
+  precio_gratis:num(c.precio_gratis,d.precio_gratis),
+  precio_vecino:num(c.precio_vecino,d.precio_vecino),
+  precio_taller:num(c.precio_taller,d.precio_taller),
+  enlace_pago:String(c.enlace_pago||"").trim().slice(0,500),
+  transferencia:String(c.transferencia||"por confirmar").trim().slice(0,500)||"por confirmar",
+  patrocinador:String(c.patrocinador||"").slice(0,200)};
+}
+function enlacePagoValido(cfg){return /^https:\/\//i.test((cfg&&cfg.enlace_pago)||"")}
+function textoPago(cfg,plan){
+ const precio=plan==="taller"?cfg.precio_taller:cfg.precio_vecino;
+ const nombre=plan==="taller"?"Taller":"Vecino";
+ return enlacePagoValido(cfg)?{ok:true,precio,nombre,url:cfg.enlace_pago}
+  :{ok:false,precio,nombre,mensaje:"Pago en preparación, pronto 💛 Por ahora todo sigue gratis en la prueba."};
+}
+function transferenciaVisible(cfg){
+ const t=((cfg&&cfg.transferencia)||"").trim();
+ return t&&t.toLowerCase()!=="por confirmar"?t:null;
+}
+function validarPinDueno(pin,confirma){
+ if(!/^\d{4,8}$/.test(pin||""))return "Tu PIN debe ser de 4 a 8 números.";
+ if(confirma!==undefined&&pin!==confirma)return "Los PIN no coinciden. Revísalos, jefec.";
+ return "";
+}
+/*FIN-DUENO-PURO*/
+let cfgApp=configDefecto(),duenoHashSesion=sessionStorage.getItem("ti_dueno_hash")||"";
+async function srvRPCJson(fn,body){
+ try{const r=await fetch(SRV.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:srvHeaders(),body:JSON.stringify(body||{})});
+ if(!r.ok)return null;const t=await r.text();return t?JSON.parse(t):null}catch(e){return null}
+}
+async function hashPinDueno(pin){return hashTexto("dueno:"+pin)}
+function pintarConfig(){
+ const c=cfgApp;
+ const an=$("#anuncioDueno");
+ if(an){if(c.anuncio){an.innerHTML="📣 <b>"+esc(c.anuncio)+"</b>";an.classList.remove("hidden")}else an.classList.add("hidden")}
+ const pg=$("#precioGratisTxt"),pv=$("#precioVecinoTxt"),pt=$("#precioTallerTxt");
+ if(pg)pg.textContent=money(c.precio_gratis);
+ if(pv)pv.innerHTML=money(c.precio_vecino)+' <small style="font-size:16px">/mes</small>';
+ if(pt)pt.innerHTML=money(c.precio_taller)+' <small style="font-size:16px">/mes</small>';
+ const bv=$("#pagarVecino"),bt=$("#pagarTaller");
+ if(bv)bv.textContent="💳 Pagar Vecino "+money(c.precio_vecino);
+ if(bt)bt.textContent="💳 Pagar Taller "+money(c.precio_taller);
+ const tr=$("#transferenciaTxt"),tv=transferenciaVisible(c);
+ if(tr)tr.innerHTML=tv?"Transfiere a: <b>"+esc(tv)+"</b><br><span class=\"muted\">Manda tu comprobante por WhatsApp para activar tu plan.</span>"
+  :"Datos de transferencia: <b>por confirmar</b>.";
+ const pa=$("#patrocinadorTxt");
+ if(pa)pa.textContent=c.patrocinador?"🤝 Con el apoyo de: "+c.patrocinador:"";
+}
+async function cargarConfig(){
+ const c=await srvRPCJson("taller_config_publica",{});
+ if(c){cfgApp=normalizarConfig(c);pintarConfig()}
+}
+function pagarPlan(plan){
+ const r=textoPago(cfgApp,plan);
+ if(r.ok){window.open(r.url,"_blank");toast("Abriendo tu pago seguro 💳")}
+ else toast(r.mensaje);
+}
+const pagarVecinoBtn=$("#pagarVecino");if(pagarVecinoBtn)pagarVecinoBtn.onclick=()=>pagarPlan("vecino");
+const pagarTallerBtn=$("#pagarTaller");if(pagarTallerBtn)pagarTallerBtn.onclick=()=>pagarPlan("taller");
+function duenoVista(v){
+ ["duenoReclamo","duenoLogin","duenoPanel"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==v));
+}
+async function abrirDueno(){
+ cerrarLogin();$("#duenoModal").classList.add("open");$("#duenoAviso").textContent="Revisando tu cuenta de dueño…";
+ if(duenoHashSesion&&await srvRPCJson("taller_es_dueno",{p_pin_hash:duenoHashSesion})===true){await mostrarPanelDueno();return}
+ const existe=await srvRPCJson("taller_estado_dueno",{});
+ if(existe===null){duenoVista("duenoLogin");$("#duenoAviso").textContent="No pude revisar el servidor. Revisa tu internet e inténtalo otra vez.";return}
+ duenoVista(existe?"duenoLogin":"duenoReclamo");$("#duenoAviso").textContent="";
+}
+async function mostrarPanelDueno(){
+ duenoVista("duenoPanel");$("#duenoAviso").textContent="";
+ sessionStorage.setItem("ti_dueno","1");sessionStorage.setItem("ti_dueno_hash",duenoHashSesion);pintarPerfil();
+ await cargarConfig();
+ $("#cfgAnuncio").value=cfgApp.anuncio;$("#cfgPrecioGratis").value=cfgApp.precio_gratis;
+ $("#cfgPrecioVecino").value=cfgApp.precio_vecino;$("#cfgPrecioTaller").value=cfgApp.precio_taller;
+ $("#cfgEnlacePago").value=cfgApp.enlace_pago;$("#cfgTransferencia").value=cfgApp.transferencia;
+ $("#cfgPatrocinador").value=cfgApp.patrocinador;
+ const st=await srvRPCJson("taller_stats",{p_pin_hash:duenoHashSesion});
+ if(st){$("#dstUsuarios").textContent=st.usuarios;$("#dstVitrina").textContent=st.vitrina;
+  $("#dstRanking").textContent=st.ranking;$("#dstLikes").textContent=st.likes}
+}
+const duenoBtn=$("#duenoBtn");if(duenoBtn)duenoBtn.onclick=abrirDueno;
+const duenoBtn2=$("#duenoBtn2");if(duenoBtn2)duenoBtn2.onclick=abrirDueno;
+$("#duenoCerrar").onclick=()=>$("#duenoModal").classList.remove("open");
+$("#duenoModal").addEventListener("click",e=>{if(e.target.id==="duenoModal")$("#duenoModal").classList.remove("open")});
+$("#duenoReclamar").onclick=async()=>{
+ const pin=$("#duenoPinNuevo").value.trim(),err=validarPinDueno(pin,$("#duenoPinConfirma").value.trim());
+ if(err){toast(err);return}
+ const h=await hashPinDueno(pin);
+ const ok=await srvRPCJson("taller_reclamar_dueno",{p_pin_hash:h});
+ if(ok===true){duenoHashSesion=h;toast("👑 ¡Cuenta de dueño creada! El registro ya se cerró.");await mostrarPanelDueno()}
+ else if(ok===false)toast("Esa cuenta ya fue reclamada. Entra con tu PIN 👑");
+ else toast("No pude conectar con el servidor. Revisa tu internet.");
+};
+$("#duenoEntrar").onclick=async()=>{
+ const pin=$("#duenoPin").value.trim(),err=validarPinDueno(pin);
+ if(err){toast(err);return}
+ const h=await hashPinDueno(pin);
+ const ok=await srvRPCJson("taller_es_dueno",{p_pin_hash:h});
+ if(ok===true){duenoHashSesion=h;$("#duenoPin").value="";toast("👑 ¡Bienvenido, jefe!");await mostrarPanelDueno()}
+ else if(ok===false)toast("PIN incorrecto. Revísalo, jefec 🔐");
+ else toast("No pude conectar con el servidor. Revisa tu internet.");
+};
+$("#cfgGuardar").onclick=async()=>{
+ const cfg=normalizarConfig({anuncio:$("#cfgAnuncio").value,precio_gratis:$("#cfgPrecioGratis").value,
+  precio_vecino:$("#cfgPrecioVecino").value,precio_taller:$("#cfgPrecioTaller").value,
+  enlace_pago:$("#cfgEnlacePago").value,transferencia:$("#cfgTransferencia").value,
+  patrocinador:$("#cfgPatrocinador").value});
+ if(cfg.enlace_pago&&!enlacePagoValido(cfg)){toast("El enlace de pago debe empezar con https://");return}
+ const ok=await srvRPCJson("taller_guardar_config",{p_pin_hash:duenoHashSesion,p_config:cfg});
+ if(ok===true){cfgApp=cfg;pintarConfig();toast("💾 Cambios guardados. Ya se ven en la app 👑")}
+ else toast("No se pudo guardar. Revisa tu PIN e internet.");
+};
+$("#cfgCambiarPin").onclick=async()=>{
+ const pin=$("#cfgPinNuevo").value.trim(),err=validarPinDueno(pin,$("#cfgPinConfirma").value.trim());
+ if(err){toast(err);return}
+ const h=await hashPinDueno(pin);
+ const ok=await srvRPCJson("taller_cambiar_pin",{p_pin_hash:duenoHashSesion,p_nuevo_hash:h});
+ if(ok===true){duenoHashSesion=h;sessionStorage.setItem("ti_dueno_hash",h);
+  $("#cfgPinNuevo").value="";$("#cfgPinConfirma").value="";toast("🔐 PIN cambiado. Guárdalo bien, jefe.")}
+ else toast("No se pudo cambiar el PIN.");
+};
+$("#duenoSalir").onclick=()=>{
+ duenoHashSesion="";sessionStorage.removeItem("ti_dueno");sessionStorage.removeItem("ti_dueno_hash");
+ pintarPerfil();$("#duenoModal").classList.remove("open");toast("Saliste del panel de dueño 🚪");
+};
+pintarConfig();cargarConfig();
 
 migrarInventos();
 
