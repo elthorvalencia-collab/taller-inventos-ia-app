@@ -22,3 +22,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - v3.1 MEGA (2026-12-24): servidor compartido encendido (tablas taller_* en el Supabase existente, sin tocar otras apps): vitrina global, ranking global y sincronización de puntos/perfil, con respaldo local sin internet. © 2026 Héctor Valencia.
 
 - v3.2 MEGA (2026-12-24): panel de dueño 👑 (cuenta de propietario reclamable una sola vez con PIN hasheado, registro cerrado tras el reclamo; anuncio, precios de planes, enlace de pago, transferencia y patrocinador editables solo por el dueño) y botones de pago Vecino/Taller preparados, todo gratis en prueba. © 2026 Héctor Valencia.
+
+- v3.3 (2026-12-24): intro oficial Héctor Valencia v22.3 al abrir la app (un solo ovni, música «Brisa del Golfo», final suave, orientación vertical, botón Saltar). © 2026 Héctor Valencia.
