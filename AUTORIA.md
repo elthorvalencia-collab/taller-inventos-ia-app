@@ -14,3 +14,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - Publicación en Google Play con la cuenta de desarrollador de Héctor.
 - v2.0 (23 de diciembre de 2026): cuentas de usuario (invitado, personal con PIN y WhatsApp), inventos por perfil, favoritos, estados, reto del día, niveles de inventor y respaldo descargable.
 - v2.1 (23 de diciembre de 2026): acceso con Google encendido, registrado a nombre de Héctor Valencia; privacidad y términos publicados. Facebook pendiente de su sesión.
+
+- v2.2 (2026-12-23): «Entrar con Facebook» encendido (app de Meta registrada a nombre de Héctor Valencia, en revisión para público) y página de eliminación de datos.

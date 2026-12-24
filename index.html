@@ -4,12 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b7285">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Inventos IA">
 <title>Taller de Inventos IA — Tu idea, hecha invento</title>
 <meta name="description" content="Cuenta tu idea por voz o texto y recibe tu invento pensado: dibujo, plano, materiales baratos, costo, pasos, precio y anuncio para venderlo.">
 <style>
@@ -142,7 +136,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v2.1 Súper App · entra con Google</span></div>
+<span class="badge">🚀 v2.2 Súper App · Google y Facebook</span></div>
 </div></header>
 
 <div class="wrap">
@@ -270,7 +264,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <p>Los inventos que guardas se quedan en este celular. Si cambias de teléfono, comparte o imprime los que quieras conservar.</p>
 
 <h3>¿Cómo entro con mi cuenta?</h3>
-<p>Toca <b>Entrar</b> arriba. Puedes entrar como <b>invitado</b> con tu nombre, con <b>cuenta personal</b> (nombre + PIN secreto) o con tu <b>número de WhatsApp</b>. Cada usuario guarda <b>sus propios inventos</b> en este celular. Tu PIN y tu número nunca se muestran a nadie: el PIN se guarda cifrado y del WhatsApp solo se ven los últimos 4 números. <b>Google ya está encendido</b> y registrado a nombre de Héctor. Facebook se enciende en cuanto su sesión esté lista; mientras tanto usa Google, tu cuenta personal o WhatsApp.</p>
+<p>Toca <b>Entrar</b> arriba. Puedes entrar como <b>invitado</b> con tu nombre, con <b>cuenta personal</b> (nombre + PIN secreto) o con tu <b>número de WhatsApp</b>. Cada usuario guarda <b>sus propios inventos</b> en este celular. Tu PIN y tu número nunca se muestran a nadie: el PIN se guarda cifrado y del WhatsApp solo se ven los últimos 4 números. <b>Google y Facebook ya están encendidos</b> y registrados a nombre de Héctor. Facebook está en revisión de Meta para abrirse a todo el público; si Meta aún no te deja, entra con Google, tu cuenta personal o WhatsApp.</p>
 <h3>¿Y si cambio de celular?</h3>
 <p>En <b>Mis inventos</b> descarga tu respaldo y tráelo en el celular nuevo con “Traer mi respaldo”. Así no pierdes nada.</p>
 <h3>¿De quién es esta app?</h3>
@@ -279,7 +273,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v2.1 Súper App</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v2.2 Súper App</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -318,7 +312,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 
 <div id="googleBtnWrap" style="margin:8px 0"></div>
 <button class="login-opt" id="googleBtn">🌐 Entrar con Google<small>Con tu cuenta de Google, en un toque.</small></button>
-<button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Casi listo: falta la sesión de Facebook de Héctor para registrarla.</small></button>
+<button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Con tu nombre y foto de Facebook.</small></button>
 
 <div class="saved-actions" style="margin-top:14px">
 <button id="logoutBtn">🚪 Salir de mi cuenta</button>
@@ -790,7 +784,7 @@ function pintarPerfil(){
  const nivel=puntos>=200?"👑 Leyenda":puntos>=100?"🏆 Maestro":puntos>=40?"🛠️ Inventor":"🌱 Aprendiz";
  if(u.photo){$("#profileAvatar").innerHTML='<img src="'+u.photo+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">'}else{$("#profileAvatar").textContent=u.avatar||"💡"}
  $("#profileName").textContent=u.name;
- const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="google"?"🌐 Cuenta de Google":u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
+ const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="google"?"🌐 Cuenta de Google":u.type==="facebook"?"📘 Cuenta de Facebook":u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
  $("#profileInfo").textContent=tipo+" · "+nivel+" · "+puntos+" puntos";
  $("#levelFill").style.width=Math.min(100,5+puntos/2)+"%";
  $("#loginBtn").textContent=u.id==="guest"?"👤 Entrar":"🔄 Cambiar";
@@ -828,7 +822,24 @@ $("#waEntrar").onclick=async()=>{
  const id="wa_"+(await hashTexto(num)).slice(0,16);
  entrarComo({id,name,avatar:"💬",type:"whatsapp",waLast:num.slice(-4)});
 };
-$("#fbBtn").onclick=()=>toast("Facebook casi listo: falta la sesión de Facebook de Héctor para registrar la app. Mientras, entra con Google, tu cuenta personal o WhatsApp 🙏");
+/* Entrar con Facebook (registrado a nombre de Héctor Valencia) */
+const FACEBOOK_APP_ID="2916131178755916";
+window.fbAsyncInit=function(){FB.init({appId:FACEBOOK_APP_ID,cookie:true,xfbml:false,version:"v21.0"})};
+(function(d,s,id){if(d.getElementById(id))return;const js=d.createElement(s);js.id=id;js.src="https://connect.facebook.net/es_LA/sdk.js";d.head.appendChild(js)})(document,"script","facebook-jssdk");
+$("#fbBtn").onclick=()=>{
+ if(location.protocol==="file:"){toast("Entrar con Facebook funciona en el link de la app; en el APK usa tu cuenta personal o WhatsApp 🙏");return}
+ if(!window.FB){toast("Cargando Facebook... inténtalo en unos segundos 🙏");return}
+ FB.login(resp=>{
+  if(resp.authResponse){
+   FB.api("/me",{fields:"id,name,picture"},async datos=>{
+    if(datos&&datos.id){
+     const id="facebook_"+(await hashTexto(datos.id)).slice(0,16);
+     entrarComo({id,name:datos.name||"Inventor Facebook",avatar:"📘",type:"facebook",photo:(datos.picture&&datos.picture.data&&datos.picture.data.url)||""});
+    }else toast("No se pudo entrar con Facebook; inténtalo otra vez 🙏");
+   });
+  }else toast("Facebook no completó el acceso. Si Meta dice que la app está en revisión, entra con Google mientras tanto 🙏");
+ },{scope:"public_profile"});
+};
 /* Entrar con Google (registrado a nombre de Héctor Valencia) */
 const GOOGLE_CLIENT_ID="391776615783-vmdblt11gdgr682qdh84lrlp1rm2up6a.apps.googleusercontent.com";
 function decodificarJwt(t){
@@ -914,7 +925,6 @@ migrarInventos();
 
 pintarPerfil();
 pintarGuardados();
-if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
 </html>
