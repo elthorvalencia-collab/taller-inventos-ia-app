@@ -10,3 +10,5 @@ Planes pensados, justos para la zona:
 - 🌱 Gratis: 8 inventos completos al mes
 - 🏠 Vecino: $29/mes · 20 inventos
 - 🛠️ Taller: $59/mes · 60 inventos
+
+© 2026 Héctor Valencia · Todos los derechos reservados. Ver `LICENSE` y `AUTORIA.md`.
