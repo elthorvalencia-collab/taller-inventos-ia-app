@@ -13,3 +13,4 @@ Pendiente de formalizar cuando Héctor lo decida:
 - Registro del nombre y logotipo como marca ante el IMPI.
 - Publicación en Google Play con la cuenta de desarrollador de Héctor.
 - v2.0 (23 de diciembre de 2026): cuentas de usuario (invitado, personal con PIN y WhatsApp), inventos por perfil, favoritos, estados, reto del día, niveles de inventor y respaldo descargable.
+- v2.1 (23 de diciembre de 2026): acceso con Google encendido, registrado a nombre de Héctor Valencia; privacidad y términos publicados. Facebook pendiente de su sesión.

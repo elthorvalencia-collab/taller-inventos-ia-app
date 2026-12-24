@@ -142,7 +142,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v2.0 Súper App · cuentas e inventos por usuario</span></div>
+<span class="badge">🚀 v2.1 Súper App · entra con Google</span></div>
 </div></header>
 
 <div class="wrap">
@@ -270,7 +270,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <p>Los inventos que guardas se quedan en este celular. Si cambias de teléfono, comparte o imprime los que quieras conservar.</p>
 
 <h3>¿Cómo entro con mi cuenta?</h3>
-<p>Toca <b>Entrar</b> arriba. Puedes entrar como <b>invitado</b> con tu nombre, con <b>cuenta personal</b> (nombre + PIN secreto) o con tu <b>número de WhatsApp</b>. Cada usuario guarda <b>sus propios inventos</b> en este celular. Tu PIN y tu número nunca se muestran a nadie: el PIN se guarda cifrado y del WhatsApp solo se ven los últimos 4 números. Los botones de <b>Google y Facebook</b> se encienden cuando la app se registre a nombre de Héctor; mientras tanto usa tu cuenta personal o WhatsApp.</p>
+<p>Toca <b>Entrar</b> arriba. Puedes entrar como <b>invitado</b> con tu nombre, con <b>cuenta personal</b> (nombre + PIN secreto) o con tu <b>número de WhatsApp</b>. Cada usuario guarda <b>sus propios inventos</b> en este celular. Tu PIN y tu número nunca se muestran a nadie: el PIN se guarda cifrado y del WhatsApp solo se ven los últimos 4 números. <b>Google ya está encendido</b> y registrado a nombre de Héctor. Facebook se enciende en cuanto su sesión esté lista; mientras tanto usa Google, tu cuenta personal o WhatsApp.</p>
 <h3>¿Y si cambio de celular?</h3>
 <p>En <b>Mis inventos</b> descarga tu respaldo y tráelo en el celular nuevo con “Traer mi respaldo”. Así no pierdes nada.</p>
 <h3>¿De quién es esta app?</h3>
@@ -279,7 +279,7 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v2.0 Súper App</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v2.1 Súper App</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -316,8 +316,9 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <p class="muted" style="font-size:13.5px">Nadie más ve tu número. Solo se muestran los últimos 4 para que reconozcas tu cuenta.</p>
 </div>
 
-<button class="login-opt" id="googleBtn">🌐 Entrar con Google<small>Se enciende al registrar la app a nombre de Héctor.</small></button>
-<button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Se enciende al registrar la app a nombre de Héctor.</small></button>
+<div id="googleBtnWrap" style="margin:8px 0"></div>
+<button class="login-opt" id="googleBtn">🌐 Entrar con Google<small>Con tu cuenta de Google, en un toque.</small></button>
+<button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Casi listo: falta la sesión de Facebook de Héctor para registrarla.</small></button>
 
 <div class="saved-actions" style="margin-top:14px">
 <button id="logoutBtn">🚪 Salir de mi cuenta</button>
@@ -787,9 +788,9 @@ function pintarPerfil(){
  const u=usuarioActual(),list=leerGuardados();
  const puntos=list.length*10+list.filter(a=>a.fav).length*5+list.filter(a=>a.estado==="vendido").length*25;
  const nivel=puntos>=200?"👑 Leyenda":puntos>=100?"🏆 Maestro":puntos>=40?"🛠️ Inventor":"🌱 Aprendiz";
- $("#profileAvatar").textContent=u.avatar||"💡";
+ if(u.photo){$("#profileAvatar").innerHTML='<img src="'+u.photo+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">'}else{$("#profileAvatar").textContent=u.avatar||"💡"}
  $("#profileName").textContent=u.name;
- const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
+ const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="google"?"🌐 Cuenta de Google":u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
  $("#profileInfo").textContent=tipo+" · "+nivel+" · "+puntos+" puntos";
  $("#levelFill").style.width=Math.min(100,5+puntos/2)+"%";
  $("#loginBtn").textContent=u.id==="guest"?"👤 Entrar":"🔄 Cambiar";
@@ -827,9 +828,36 @@ $("#waEntrar").onclick=async()=>{
  const id="wa_"+(await hashTexto(num)).slice(0,16);
  entrarComo({id,name,avatar:"💬",type:"whatsapp",waLast:num.slice(-4)});
 };
-const socialPronto=()=>toast("Google y Facebook se encienden al registrar la app a nombre de Héctor. Mientras, usa tu cuenta personal o WhatsApp 🙏");
-$("#googleBtn").onclick=socialPronto;
-$("#fbBtn").onclick=socialPronto;
+$("#fbBtn").onclick=()=>toast("Facebook casi listo: falta la sesión de Facebook de Héctor para registrar la app. Mientras, entra con Google, tu cuenta personal o WhatsApp 🙏");
+/* Entrar con Google (registrado a nombre de Héctor Valencia) */
+const GOOGLE_CLIENT_ID="391776615783-vmdblt11gdgr682qdh84lrlp1rm2up6a.apps.googleusercontent.com";
+function decodificarJwt(t){
+ const parte=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+ return JSON.parse(decodeURIComponent(atob(parte).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+}
+async function respuestaGoogle(resp){
+ try{
+  const datos=decodificarJwt(resp.credential);
+  const id="google_"+(await hashTexto(datos.sub||datos.email||datos.name)).slice(0,16);
+  entrarComo({id,name:datos.name||"Inventor Google",avatar:"🌐",type:"google",photo:datos.picture||""});
+ }catch(e){toast("No se pudo entrar con Google; inténtalo otra vez 🙏")}
+}
+function iniciarGoogle(){
+ if(!(window.google&&google.accounts&&google.accounts.id))return false;
+ google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:respuestaGoogle});
+ google.accounts.id.renderButton($("#googleBtnWrap"),{theme:"outline",size:"large",text:"continue_with",locale:"es",width:320});
+ return true;
+}
+$("#googleBtn").onclick=()=>{
+ if(location.protocol==="file:"){toast("Entrar con Google funciona en el link de la app; en el APK usa tu cuenta personal o WhatsApp 🙏");return}
+ if(iniciarGoogle()){google.accounts.id.prompt()}
+ else toast("Cargando Google... inténtalo en unos segundos 🙏");
+};
+(function cargarGoogle(){
+ const sc=document.createElement("script");
+ sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.defer=true;
+ sc.onload=iniciarGoogle;document.head.appendChild(sc);
+})();
 $("#logoutBtn").onclick=()=>{
  localStorage.setItem("ti_session","guest");pintarPerfil();pintarGuardados();cerrarLogin();
  toast("Saliste de tu cuenta. Tus inventos quedan guardados 👋");
