@@ -109,6 +109,32 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 .guide span{display:block;background:var(--yellow);color:#5c3d00;width:22px;height:22px;line-height:22px;border-radius:50%;margin:0 auto 4px;font-size:13px}
 .parts{margin-top:10px;background:#f8f9fa;border:1px solid #e9ecef;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.65}
 .parts b{color:var(--teal)}
+
+.profile{display:flex;align-items:center;gap:12px}
+.avatar{font-size:34px;background:#e7f7fa;border:2px solid #b8e6ee;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.profile b{font-size:18px}.profile .muted{margin:2px 0}
+.modal{position:fixed;inset:0;background:rgba(10,40,50,.62);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px 28px}
+.sheet h2{margin-top:0}
+.login-opt{width:100%;text-align:left;background:#f8f9fa;border:2px solid #e9ecef;border-radius:16px;padding:14px;margin:8px 0;font-size:16px;font-weight:800;cursor:pointer}
+.login-opt small{display:block;font-weight:600;color:#5b6b72;margin-top:3px}
+.login-form{display:none;background:#e7f7fa;border-radius:16px;padding:14px;margin:8px 0}
+.login-form.open{display:block}
+.login-form input{width:100%;padding:13px;border:2px solid #b8e6ee;border-radius:12px;font-size:17px;margin:6px 0;box-sizing:border-box}
+.avatars{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.avatars button{font-size:28px;background:#fff;border:2px solid #dee2e6;border-radius:50%;width:52px;height:52px;cursor:pointer}
+.avatars button.on{border-color:var(--teal);background:#d3f9d8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.stat{background:#fff8db;border:1.5px solid #ffe066;border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--teal)}
+.saved-wrap{border:2px solid #e9ecef;border-radius:16px;padding:10px;margin:9px 0;background:#fff}
+.saved-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.saved-actions button,.saved-actions select{padding:9px 11px;border-radius:11px;border:1.5px solid #dee2e6;background:#f8f9fa;font-weight:800;font-size:14px;cursor:pointer}
+.search{width:100%;padding:13px;border:2px solid #dee2e6;border-radius:13px;font-size:16px;box-sizing:border-box;margin:8px 0}
+.reto{background:linear-gradient(135deg,#fff3bf,#ffe3e3);border:2px dashed #fab005}
+.levelbar{height:12px;background:#e9ecef;border-radius:99px;overflow:hidden;margin-top:6px}
+.levelbar i{display:block;height:100%;background:linear-gradient(90deg,#fab005,#ff8787)}
 @media print{nav,.btn,.btn2,.toggle,.chips,.mic{display:none!important}body{background:#fff}.wrap{padding-bottom:10px}}
 </style>
 </head>
@@ -116,10 +142,18 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🧪 v1.2 de prueba · todo gratis por ahora</span></div>
+<span class="badge">🚀 v2.0 Súper App · cuentas e inventos por usuario</span></div>
 </div></header>
 
 <div class="wrap">
+<div class="card profile" id="profileBar">
+<div class="avatar" id="profileAvatar">👋</div>
+<div style="flex:1"><b id="profileName">Invitado</b>
+<p class="muted" id="profileInfo">Entra con tu cuenta para guardar tus inventos</p>
+<div class="levelbar"><i id="levelFill" style="width:5%"></i></div></div>
+<button class="btn2" id="loginBtn" style="width:auto;padding:12px 16px">👤 Entrar</button>
+</div>
+
 <!-- CREAR -->
 <section id="tab-crear">
 <div class="card">
@@ -154,13 +188,38 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <p class="muted" style="font-size:14px;margin-bottom:0">Precios aproximados de materiales en México. Antes de comprar, confirma en tu ferretería o tienda de la zona.</p>
 </div>
 
+
+<div class="card reto">
+<h2>🏆 Reto inventor del día</h2>
+<p id="retoTexto" style="font-size:17px;font-weight:700"></p>
+<button class="btn2" id="retoBtn">💡 Usar este reto</button>
+</div>
 <div class="card hidden" id="resultado"></div>
 </section>
 
 <!-- MIS INVENTOS -->
 <section id="tab-mis" class="hidden">
 <div class="card">
+
 <h2>📦 Mis inventos guardados</h2>
+<div class="stats">
+<div class="stat"><b id="stGuardados">0</b>Guardados</div>
+<div class="stat"><b id="stFavs">0</b>⭐ Favoritos</div>
+<div class="stat"><b id="stGanancia">$0</b>Ganancia posible</div>
+<div class="stat"><b id="stNivel">Aprendiz</b><span id="stPuntos">0 puntos</span></div>
+</div>
+<input class="search" id="buscarInv" placeholder="🔎 Buscar en mis inventos...">
+<select id="filtroInv" style="width:100%;padding:12px;border-radius:12px;border:2px solid #dee2e6;font-size:16px">
+<option value="todos">Ver todos</option><option value="fav">⭐ Solo favoritos</option>
+<option value="idea">💡 Ideas</option><option value="construyendo">🛠️ En construcción</option>
+<option value="vendido">💰 Vendidos</option></select>
+<div class="saved-actions">
+<button id="exportBtn">⬇️ Descargar mi respaldo</button>
+<button id="importBtn">⬆️ Traer mi respaldo</button>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden">
+</div>
+<p class="muted" style="font-size:14px">Tu respaldo sirve para llevar tus inventos a otro celular. Guárdalo bien: es tu tesoro de inventor. 🔐</p>
+
 <p class="muted" id="misVacio">Todavía no guardas ninguno. Crea tu primer invento y toca “Guardar”.</p>
 <div id="listaGuardados"></div>
 </div>
@@ -202,20 +261,25 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <div class="card">
 <h2>❓ Ayuda rápida</h2>
 <h3>¿Cómo pruebo la app sin Play Store?</h3>
-<p>Así como estás: ábrela en tu celular y úsala. Esta versión de prueba es gratis y no necesitas cuenta.</p>
+<p>Así como estás: ábrela en tu celular y úsala. Esta versión de prueba es gratis. Puedes usarla como invitado o crear tu cuenta para guardar tus inventos.</p>
 <h3>¿Cuándo sube a Play Store?</h3>
 <p>Cuando se pague la cuenta de Play Console (25 USD, una sola vez). La ficha, el ícono, la descripción y los precios ya están preparados para ese día.</p>
 <h3>¿El invento sale seguro?</h3>
 <p>Te damos pasos sencillos y avisos de seguridad. Si lleva luz, gas o herramientas filosas, pide ayuda de un adulto o un técnico. Nunca pruebes inventos peligrosos.</p>
 <h3>¿Mis ideas se quedan guardadas?</h3>
 <p>Los inventos que guardas se quedan en este celular. Si cambias de teléfono, comparte o imprime los que quieras conservar.</p>
+
+<h3>¿Cómo entro con mi cuenta?</h3>
+<p>Toca <b>Entrar</b> arriba. Puedes entrar como <b>invitado</b> con tu nombre, con <b>cuenta personal</b> (nombre + PIN secreto) o con tu <b>número de WhatsApp</b>. Cada usuario guarda <b>sus propios inventos</b> en este celular. Tu PIN y tu número nunca se muestran a nadie: el PIN se guarda cifrado y del WhatsApp solo se ven los últimos 4 números. Los botones de <b>Google y Facebook</b> se encienden cuando la app se registre a nombre de Héctor; mientras tanto usa tu cuenta personal o WhatsApp.</p>
+<h3>¿Y si cambio de celular?</h3>
+<p>En <b>Mis inventos</b> descarga tu respaldo y tráelo en el celular nuevo con “Traer mi respaldo”. Así no pierdes nada.</p>
 <h3>¿De quién es esta app?</h3>
 <p><b>Taller de Inventos IA</b> es creación de <b>Héctor Valencia</b>, de Tampico, Tamaulipas. © 2026 Héctor Valencia. Todos los derechos reservados: nadie puede copiar el código, el nombre ni el logo, ni vender copias sin su permiso por escrito. Tus inventos guardados son tuyos.</p>
 <button class="btn2" id="ejemploBtn">🎲 Dame una idea de ejemplo</button>
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v1.2 prueba</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v2.0 Súper App</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -224,6 +288,43 @@ canvas.adimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--li
 <button data-tab="precios"><b>💛</b>Precios</button>
 <button data-tab="ayuda"><b>❓</b>Ayuda</button>
 </div></nav>
+
+<div class="modal" id="loginModal"><div class="sheet">
+<h2>👤 Tu cuenta de inventor</h2>
+<p class="muted">Cada quien guarda sus propios inventos. Tu privacidad se respeta: nada de esto sale de tu celular.</p>
+
+<button class="login-opt" data-form="formInvitado">👋 Entrar como invitado<small>Solo tu nombre y tu avatar. Un toque y listo.</small></button>
+<div class="login-form" id="formInvitado">
+<input id="invNombre" placeholder="Tu nombre o apodo" maxlength="24">
+<div class="avatars" id="invAvatars"></div>
+<button class="btn" id="invEntrar">Entrar como invitado</button>
+</div>
+
+<button class="login-opt" data-form="formPersonal">🔐 Cuenta personal<small>Tu nombre + un PIN secreto de 4 números.</small></button>
+<div class="login-form" id="formPersonal">
+<input id="perNombre" placeholder="Tu nombre" maxlength="24">
+<input id="perPin" placeholder="PIN secreto (4 números)" inputmode="numeric" maxlength="4" type="password">
+<button class="btn" id="perEntrar">Crear / entrar a mi cuenta</button>
+<p class="muted" style="font-size:13.5px">Si ya tienes cuenta con ese nombre, entra con el mismo PIN.</p>
+</div>
+
+<button class="login-opt" data-form="formWa">💬 Entrar con mi WhatsApp<small>Tu nombre + tu número. El número solo queda en tu celular.</small></button>
+<div class="login-form" id="formWa">
+<input id="waNombre" placeholder="Tu nombre" maxlength="24">
+<input id="waNumero" placeholder="Tu WhatsApp (10 números)" inputmode="tel" maxlength="15">
+<button class="btn btn-green" id="waEntrar">Entrar con mi WhatsApp</button>
+<p class="muted" style="font-size:13.5px">Nadie más ve tu número. Solo se muestran los últimos 4 para que reconozcas tu cuenta.</p>
+</div>
+
+<button class="login-opt" id="googleBtn">🌐 Entrar con Google<small>Se enciende al registrar la app a nombre de Héctor.</small></button>
+<button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Se enciende al registrar la app a nombre de Héctor.</small></button>
+
+<div class="saved-actions" style="margin-top:14px">
+<button id="logoutBtn">🚪 Salir de mi cuenta</button>
+<button id="deleteAccountBtn">🗑️ Borrar mi cuenta de este celular</button>
+<button id="closeLogin">Cerrar</button>
+</div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -581,23 +682,57 @@ async function compartirAnuncio(a){
    }else descargarAnuncio(a);
  },"image/png");
 }
-function leerGuardados(){try{return JSON.parse(localStorage.getItem("ti_inventos")||"[]")}catch(e){return[]}}
+function leerGuardados(){try{return JSON.parse(localStorage.getItem(claveInventos())||"[]")}catch(e){return[]}}
 function guardar(){
  if(!actual)return;
  const list=leerGuardados();
  if(list.some(x=>x.id===actual.id)){toast("Ese invento ya está guardado ✅");return}
- list.unshift(actual);localStorage.setItem("ti_inventos",JSON.stringify(list));
+ actual.fav=actual.fav||false;actual.estado=actual.estado||"idea";list.unshift(actual);localStorage.setItem(claveInventos(),JSON.stringify(list));pintarPerfil();
  toast("Guardado en Mis inventos 💾");pintarGuardados();
-if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 function pintarGuardados(){
  const list=leerGuardados(),box=$("#listaGuardados");
+ if(!box)return;
+ const q=($("#buscarInv")?$("#buscarInv").value:"").toLowerCase();
+ const f=$("#filtroInv")?$("#filtroInv").value:"todos";
+ const ver=list.filter(a=>
+   (!q||(a.nombre+" "+(a.idea||"")).toLowerCase().includes(q))&&
+   (f==="todos"||(f==="fav"?a.fav:(a.estado||"idea")===f)));
  $("#misVacio").style.display=list.length?"none":"block";
- box.innerHTML=list.map(a=>`<button class="saved-item" data-id="${a.id}"><b>${a.icon} ${a.nombre}</b><br>
- <span class="muted">${a.fecha} · cuesta ${money(a.costo)} · se vende a ${money(a.precio)}</span></button>`).join("");
+ if($("#stGuardados")){
+  $("#stGuardados").textContent=list.length;
+  $("#stFavs").textContent=list.filter(a=>a.fav).length;
+  $("#stGanancia").textContent=money(list.reduce((t,a)=>t+(a.ganancia||0),0));
+ }
+ box.innerHTML=ver.length?ver.map(a=>`<div class="saved-wrap">
+ <button class="saved-item" data-id="${a.id}" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-size:16px"><b>${a.icon} ${a.nombre}</b> ${a.fav?"⭐":""}<br>
+ <span class="muted">${a.fecha} · cuesta ${money(a.costo)} · se vende a ${money(a.precio)} · ganas ${money(a.ganancia||0)}</span></button>
+ <div class="saved-actions">
+ <button data-act="fav" data-id="${a.id}">${a.fav?"⭐ Favorito":"☆ Favorito"}</button>
+ <select data-act="estado" data-id="${a.id}">
+ <option value="idea" ${(a.estado||"idea")==="idea"?"selected":""}>💡 Idea</option>
+ <option value="construyendo" ${a.estado==="construyendo"?"selected":""}>🛠️ En construcción</option>
+ <option value="vendido" ${a.estado==="vendido"?"selected":""}>💰 Vendido</option></select>
+ <button data-act="dup" data-id="${a.id}">📋 Duplicar</button>
+ <button data-act="del" data-id="${a.id}">🗑️ Borrar</button>
+ </div></div>`).join("")
+ :'<p class="muted">No hay inventos con ese filtro todavía.</p>';
  box.querySelectorAll(".saved-item").forEach(b=>b.onclick=()=>{
    actual=list.find(x=>x.id==b.dataset.id);vista="dibujo";render();cambiarTab("crear");
    setTimeout(()=>$("#resultado").scrollIntoView({behavior:"smooth"}),60);
+ });
+ const guardarLista=()=>{localStorage.setItem(claveInventos(),JSON.stringify(list));pintarGuardados();pintarPerfil()};
+ box.querySelectorAll("[data-act]").forEach(el=>{
+  const a=list.find(x=>x.id==el.dataset.id);if(!a)return;
+  if(el.dataset.act==="fav")el.onclick=()=>{a.fav=!a.fav;guardarLista()};
+  if(el.dataset.act==="estado")el.onchange=()=>{a.estado=el.value;guardarLista();
+    if(el.value==="vendido")toast("¡Vendido! +25 puntos de inventor 💰🎉")};
+  if(el.dataset.act==="dup")el.onclick=()=>{
+    const copia=JSON.parse(JSON.stringify(a));copia.id=Date.now();
+    copia.nombre=a.nombre+" (copia)";list.unshift(copia);guardarLista();toast("Invento duplicado 📋")};
+  if(el.dataset.act==="del")el.onclick=()=>{
+    if(!confirm("¿Borrar este invento?"))return;
+    const i=list.findIndex(x=>x.id==a.id);list.splice(i,1);guardarLista();toast("Invento borrado 🗑️")};
  });
 }
 function cambiarTab(tab){
@@ -618,6 +753,138 @@ $("#micBtn").onclick=()=>{
  r.onerror=()=>{btn.classList.remove("listening");btn.textContent="🎤";toast("No te escuché bien; inténtalo otra vez 🙏")};
  r.start();
 };
+
+/* ---------- Cuentas e inventos por usuario (v2.0) ---------- */
+const AVATARES=["💡","🦸","👩‍🔧","👨‍🏭","🧑‍🎨","🦊","🐶","🌵","🚀","👑"];
+let avatarSel="💡";
+function leerUsuarios(){try{return JSON.parse(localStorage.getItem("ti_users")||"{}")}catch(e){return{}}}
+function guardarUsuarios(u){localStorage.setItem("ti_users",JSON.stringify(u))}
+function usuarioActual(){
+ const id=localStorage.getItem("ti_session")||"guest";
+ const users=leerUsuarios();
+ return users[id]||{id:"guest",name:"Invitado",avatar:"👋",type:"invitado"};
+}
+function claveInventos(){return "ti_inventos_"+usuarioActual().id}
+async function hashTexto(t){
+ try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("ti:"+t));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+ catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return "h"+h}
+}
+function slug(t){return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"inventor"}
+function migrarInventos(){
+ const viejos=localStorage.getItem("ti_inventos");
+ if(viejos&&!localStorage.getItem("ti_inventos_guest")){
+   localStorage.setItem("ti_inventos_guest",viejos);
+ }
+}
+function entrarComo(user){
+ const users=leerUsuarios();users[user.id]=user;guardarUsuarios(users);
+ localStorage.setItem("ti_session",user.id);
+ pintarPerfil();pintarGuardados();cerrarLogin();
+ toast("¡Hola, "+user.name+"! Tus inventos te esperan 🎉");
+}
+function pintarPerfil(){
+ const u=usuarioActual(),list=leerGuardados();
+ const puntos=list.length*10+list.filter(a=>a.fav).length*5+list.filter(a=>a.estado==="vendido").length*25;
+ const nivel=puntos>=200?"👑 Leyenda":puntos>=100?"🏆 Maestro":puntos>=40?"🛠️ Inventor":"🌱 Aprendiz";
+ $("#profileAvatar").textContent=u.avatar||"💡";
+ $("#profileName").textContent=u.name;
+ const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
+ $("#profileInfo").textContent=tipo+" · "+nivel+" · "+puntos+" puntos";
+ $("#levelFill").style.width=Math.min(100,5+puntos/2)+"%";
+ $("#loginBtn").textContent=u.id==="guest"?"👤 Entrar":"🔄 Cambiar";
+ const st=$("#stNivel");if(st){st.textContent=nivel;$("#stPuntos").textContent=puntos+" puntos"}
+}
+function cerrarLogin(){$("#loginModal").classList.remove("open")}
+$("#loginBtn").onclick=()=>$("#loginModal").classList.add("open");
+$("#closeLogin").onclick=cerrarLogin;
+$("#loginModal").addEventListener("click",e=>{if(e.target.id==="loginModal")cerrarLogin()});
+document.querySelectorAll("[data-form]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".login-form").forEach(f=>f.classList.toggle("open",f.id===b.dataset.form));
+});
+$("#invAvatars").innerHTML=AVATARES.map(a=>`<button data-av="${a}" class="${a===avatarSel?"on":""}">${a}</button>`).join("");
+document.querySelectorAll("#invAvatars button").forEach(b=>b.onclick=()=>{
+ avatarSel=b.dataset.av;
+ document.querySelectorAll("#invAvatars button").forEach(x=>x.classList.toggle("on",x===b));
+});
+$("#invEntrar").onclick=()=>{
+ const name=$("#invNombre").value.trim()||"Invitado";
+ entrarComo({id:"inv_"+slug(name),name,avatar:avatarSel,type:"invitado"});
+};
+$("#perEntrar").onclick=async()=>{
+ const name=$("#perNombre").value.trim(),pin=$("#perPin").value.trim();
+ if(name.length<2){toast("Escribe tu nombre 🙏");return}
+ if(!/^\d{4}$/.test(pin)){toast("Tu PIN debe ser de 4 números 🔐");return}
+ const id="per_"+slug(name),users=leerUsuarios(),pinHash=await hashTexto(pin);
+ if(users[id]&&users[id].pinHash&&users[id].pinHash!==pinHash){toast("Ese PIN no coincide con tu cuenta 🙏");return}
+ entrarComo({id,name,avatar:"🔐",type:"personal",pinHash});
+};
+$("#waEntrar").onclick=async()=>{
+ const name=$("#waNombre").value.trim();
+ const num=$("#waNumero").value.replace(/\D/g,"").slice(-10);
+ if(name.length<2){toast("Escribe tu nombre 🙏");return}
+ if(num.length!==10){toast("Escribe tu WhatsApp de 10 números 📱");return}
+ const id="wa_"+(await hashTexto(num)).slice(0,16);
+ entrarComo({id,name,avatar:"💬",type:"whatsapp",waLast:num.slice(-4)});
+};
+const socialPronto=()=>toast("Google y Facebook se encienden al registrar la app a nombre de Héctor. Mientras, usa tu cuenta personal o WhatsApp 🙏");
+$("#googleBtn").onclick=socialPronto;
+$("#fbBtn").onclick=socialPronto;
+$("#logoutBtn").onclick=()=>{
+ localStorage.setItem("ti_session","guest");pintarPerfil();pintarGuardados();cerrarLogin();
+ toast("Saliste de tu cuenta. Tus inventos quedan guardados 👋");
+};
+$("#deleteAccountBtn").onclick=()=>{
+ const u=usuarioActual();
+ if(u.id==="guest"){toast("Estás como invitado, no hay cuenta que borrar");return}
+ if(!confirm("¿Borrar tu cuenta y tus inventos de ESTE celular? No se puede deshacer."))return;
+ const users=leerUsuarios();delete users[u.id];guardarUsuarios(users);
+ localStorage.removeItem("ti_inventos_"+u.id);
+ localStorage.setItem("ti_session","guest");
+ pintarPerfil();pintarGuardados();cerrarLogin();toast("Cuenta borrada de este celular 🗑️");
+};
+/* Reto del día */
+const RETOS=[
+"Inventa algo barato para que no se caliente tu cuarto sin gastar mucha luz.",
+"Inventa un comedero que le dé de comer a tu mascota cuando no estás.",
+"Inventa algo para vender en tu puesto que se arme en 10 minutos.",
+"Inventa una alarma barata para cuidar tu puerta o tu bicicleta.",
+"Inventa algo con botellas recicladas que sirva en la casa.",
+"Inventa una lámpara que se cargue con el sol para el patio.",
+"Inventa algo para regar plantas en vacaciones sin pedir favores."];
+const retoHoy=RETOS[new Date().getDay()%RETOS.length];
+$("#retoTexto").textContent=retoHoy;
+$("#retoBtn").onclick=()=>{$("#idea").value=retoHoy;cambiarTab("crear");generar()};
+/* Buscar, filtrar y respaldo */
+$("#buscarInv").oninput=pintarGuardados;
+$("#filtroInv").onchange=pintarGuardados;
+$("#exportBtn").onclick=()=>{
+ const u=usuarioActual();
+ const data={app:"Taller de Inventos IA",version:"2.0",usuario:u.name,tipo:u.type,
+  fecha:new Date().toISOString(),inventos:leerGuardados()};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="mis-inventos-respaldo.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast("Respaldo descargado ⬇️ Guárdalo bien");
+};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ f.text().then(t=>{
+  try{
+   const data=JSON.parse(t),nuevos=Array.isArray(data)?data:(data.inventos||[]);
+   const list=leerGuardados(),ids=new Set(list.map(x=>x.id));
+   let n=0;nuevos.forEach(x=>{if(x&&x.nombre&&!ids.has(x.id)){list.push(x);n++}});
+   localStorage.setItem(claveInventos(),JSON.stringify(list));
+   pintarGuardados();pintarPerfil();toast("Respaldo traído: "+n+" inventos nuevos 🎉");
+  }catch(err){toast("Ese archivo no es un respaldo válido 🙏")}
+ });
+ e.target.value="";
+};
+migrarInventos();
+
+pintarPerfil();
 pintarGuardados();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>

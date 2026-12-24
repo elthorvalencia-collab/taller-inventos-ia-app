@@ -12,3 +12,4 @@ Pendiente de formalizar cuando Héctor lo decida:
 - Registro de la obra (programa de cómputo) ante INDAUTOR.
 - Registro del nombre y logotipo como marca ante el IMPI.
 - Publicación en Google Play con la cuenta de desarrollador de Héctor.
+- v2.0 (23 de diciembre de 2026): cuentas de usuario (invitado, personal con PIN y WhatsApp), inventos por perfil, favoritos, estados, reto del día, niveles de inventor y respaldo descargable.

@@ -1,4 +1,4 @@
-const CACHE = "taller-inventos-ia-v1.2";
+const CACHE = "taller-inventos-ia-v2.0";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
