@@ -18,3 +18,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - v2.2 (2026-12-23): «Entrar con Facebook» encendido (app de Meta registrada a nombre de Héctor Valencia, en revisión para público) y página de eliminación de datos.
 
 - v3.0 MEGA (2026-12-24): cerebro inventor ampliado (27 tipos), preguntas inteligentes, ajustes por texto/voz, foto con medidas, vista 3D giratoria, voz que lee pasos, vitrina local de vecinos con ranking y reto semanal, modo negocio con pedidos/clientes/ganancias y precios de mi ferretería. © 2026 Héctor Valencia.
+
+- v3.1 MEGA (2026-12-24): servidor compartido encendido (tablas taller_* en el Supabase existente, sin tocar otras apps): vitrina global, ranking global y sincronización de puntos/perfil, con respaldo local sin internet. © 2026 Héctor Valencia.
