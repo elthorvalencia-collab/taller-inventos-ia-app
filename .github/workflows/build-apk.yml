@@ -1,115 +1,35 @@
-name: Build Taller Inventos IA APK
+name: Publicar Taller de Inventos IA v3.4
 on:
   workflow_dispatch:
   push:
-    paths: [".github/workflows/build-apk.yml"]
+    paths: [".github/workflows/build-apk.yml", "apk.b64"]
 permissions:
   contents: write
 jobs:
-  build:
+  publicar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.11.1"
-      - name: Generar proyecto Android
+      # El APK ya viene firmado localmente con la llave fija de Héctor
+      # como apk.b64; aquí solo se restaura, este workflow no firma nada.
+      - name: Restaurar APK firmado v3.4
         run: |
-          mkdir -p android/app/src/main/java/com/hectorvalencia/tallerinventos
-          mkdir -p android/app/src/main/res/values android/app/src/main/res/drawable
-          mkdir -p android/app/src/main/assets
-          cp index.html hv-intro.js icon.svg manifest.webmanifest android/app/src/main/assets/
-          cat > android/settings.gradle <<'EOF'
-          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
-          rootProject.name = "TallerInventosIA"
-          include ":app"
-          EOF
-          cat > android/build.gradle <<'EOF'
-          plugins { id "com.android.application" version "8.7.3" apply false }
-          EOF
-          cat > android/app/build.gradle <<'EOF'
-          plugins { id "com.android.application" }
-          android {
-              namespace "com.hectorvalencia.tallerinventos"
-              compileSdk 35
-              defaultConfig {
-                  applicationId "com.hectorvalencia.tallerinventos"
-                  minSdk 24
-                  targetSdk 35
-                  versionCode 9
-                  versionName "3.3"
-              }
-              buildTypes { release { minifyEnabled false } }
-              compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-          }
-          EOF
-          cat > android/app/src/main/AndroidManifest.xml <<'EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <uses-permission android:name="android.permission.RECORD_AUDIO" />
-              <application android:label="Taller de Inventos IA" android:icon="@drawable/ic_launcher" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="true">
-                  <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          EOF
-          cat > android/app/src/main/res/drawable/ic_launcher.xml <<'EOF'
-          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-              <path android:fillColor="#0B7285" android:pathData="M0,0h108v108h-108z" />
-              <path android:fillColor="#FAB005" android:pathData="M54,14a26,26 0,1 1,0 52a26,26 0,1 1,0 -52" />
-              <path android:fillColor="#E6F0F3" android:pathData="M43,68h22v14h-22z" />
-              <path android:fillColor="#E6F0F3" android:pathData="M47,84h14l-7,10z" />
-          </vector>
-          EOF
-          cat > android/app/src/main/java/com/hectorvalencia/tallerinventos/MainActivity.java <<'EOF'
-          package com.hectorvalencia.tallerinventos;
-          import android.app.Activity;
-          import android.os.Bundle;
-          import android.webkit.PermissionRequest;
-          import android.webkit.WebChromeClient;
-          import android.webkit.WebSettings;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-          public class MainActivity extends Activity {
-              private WebView web;
-              @Override protected void onCreate(Bundle b) {
-                  super.onCreate(b);
-                  web = new WebView(this);
-                  WebSettings s = web.getSettings();
-                  s.setJavaScriptEnabled(true);
-                  s.setDomStorageEnabled(true);
-                  s.setAllowFileAccess(true);
-                  s.setMediaPlaybackRequiresUserGesture(false);
-                  web.setWebViewClient(new WebViewClient());
-                  web.setWebChromeClient(new WebChromeClient() {
-                      @Override public void onPermissionRequest(PermissionRequest r) { r.grant(r.getResources()); }
-                  });
-                  setContentView(web);
-                  web.loadUrl("file:///android_asset/index.html");
-              }
-              @Override public void onBackPressed() {
-                  if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
-              }
-          }
-          EOF
-      - name: Compilar APK
-        run: cd android && gradle assembleDebug --no-daemon
-      - name: Preparar descarga
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk taller-inventos-ia.apk
-      - name: Publicar descarga v3.3
+          base64 -d apk.b64 > taller-inventos-ia.apk
+          test -s taller-inventos-ia.apk
+          sha256sum taller-inventos-ia.apk | tee apk-sha256.txt
+          ls -lh taller-inventos-ia.apk
+      - name: Publicar descarga v3.4
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.3
-          name: Taller de Inventos IA v3.3
-          body: "Descarga para Android. © 2026 Héctor Valencia. Todos los derechos reservados."
-          files: taller-inventos-ia.apk
+          tag_name: v3.4
+          name: Taller de Inventos IA v3.4
+          body: |
+            Descarga para Android de Taller de Inventos IA v3.4.
+            Abre con el intro oficial Héctor Valencia v22.4: más fluida en
+            celular modesto, audio limpio y vertical completa sin zoom
+            exagerado (un solo ovni, Brisa del Golfo, botón Saltar).
+            © 2026 Héctor Valencia. Todos los derechos reservados.
+            SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
+          files: |
+            taller-inventos-ia.apk
+            apk-sha256.txt
