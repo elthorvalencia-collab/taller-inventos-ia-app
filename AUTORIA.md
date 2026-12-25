@@ -24,3 +24,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - v3.2 MEGA (2026-12-24): panel de dueño 👑 (cuenta de propietario reclamable una sola vez con PIN hasheado, registro cerrado tras el reclamo; anuncio, precios de planes, enlace de pago, transferencia y patrocinador editables solo por el dueño) y botones de pago Vecino/Taller preparados, todo gratis en prueba. © 2026 Héctor Valencia.
 
 - v3.3 (2026-12-24): intro oficial Héctor Valencia v22.3 al abrir la app (un solo ovni, música «Brisa del Golfo», final suave, orientación vertical, botón Saltar). © 2026 Héctor Valencia.
+
+- v3.4 (2026-12-24): intro oficial Héctor Valencia v22.4 (fluida en celular modesto, audio limpio, vertical completa sin zoom exagerado; un solo ovni, «Brisa del Golfo», botón Saltar). APK firmado localmente con la llave fija y publicado como apk.b64 para conservar la misma firma. © 2026 Héctor Valencia.
