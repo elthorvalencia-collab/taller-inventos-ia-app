@@ -231,7 +231,7 @@ body.calidad-ligera::before{display:none}
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v4.0 PRO · diseño y audio al máximo</span></div>
+<span class="badge">🚀 v4.1 PRO · micrófono arreglado</span></div>
 </div></header>
 
 <div class="wrap">
@@ -449,13 +449,14 @@ body.calidad-ligera::before{display:none}
 <button class="btn2" id="probarMic">🎤 Probar micrófono</button>
 </div>
 <p class="muted" id="micEstado" style="font-size:14.5px"></p>
+<button class="btn2 hidden" id="micReintentar">🎤 Intentar otra vez</button>
 <label for="calidadSel">✨ Calidad visual</label>
 <select id="calidadSel">
 <option value="alta">💎 Alta — todo el brillo (celular nuevo)</option>
 <option value="media">⚖️ Media — bonita y ligera</option>
 <option value="ligera">🪶 Ligera — máxima fluidez</option>
 </select>
-<p class="muted" style="font-size:14.5px">En la app instalada (APK) la voz que lee los pasos funciona con la voz de tu Android. El micrófono para dictar tu idea depende del navegador/WebView de tu celular: si no deja, escribe tu idea o usa el enlace web en Chrome.</p>
+<p class="muted" style="font-size:14.5px">🎤 <b>Micrófono arreglado (v4.1):</b> en la app instalada, al tocar 🎤 Android te pide el permiso del micrófono una sola vez: toca <b>Permitir</b> y dicta tu idea con la voz de tu celular. Si antes lo negaste: <b>Ajustes &gt; Apps &gt; Taller de Inventos IA &gt; Permisos &gt; Micrófono &gt; Permitir</b>, y vuelve a tocar 🎤. En el enlace web dicta desde Chrome.</p>
 </div>
 
 <div class="card">
@@ -476,7 +477,9 @@ body.calidad-ligera::before{display:none}
 <h3>¿De quién es esta app?</h3>
 <p><b>Taller de Inventos IA</b> es creación de <b>Héctor Valencia</b>, de Tampico, Tamaulipas. © 2026 Héctor Valencia. Todos los derechos reservados: nadie puede copiar el código, el nombre ni el logo, ni vender copias sin su permiso por escrito. Tus inventos guardados son tuyos.</p>
 
-<h3>🚀 ¿Qué trae la v4.0 PRO?</h3>
+<h3>🎤 ¿Qué trae la v4.1 PRO?</h3>
+<p>Micrófono arreglado: en la app instalada ya puedes dictar tu idea, pedir cambios por voz y dar comandos a los pasos. Al tocar 🎤 la app pide el permiso del micrófono con un toque («Permitir») y usa el dictado en español de tu Android; el botón <b>Probar micrófono</b> de arriba te dice qué te escuchó. Todo lo demás sigue igual: diseño y audio PRO, intro oficial Héctor Valencia v22.4, servidor encendido, panel de dueño 👑 y pagos preparados; en la prueba todo sigue gratis.</p>
+<h3>🚀 ¿Y la v4.0 PRO?</h3>
 <p>Diseño premium de taller real: tarjetas de cristal, luz y sombras con volumen, dibujo y vista 3D con materiales más creíbles, y audio PRO con sonidos suaves sin tronidos, voz que lee los pasos con ritmo natural y prueba de sonido y micrófono en <b>🎛️ Sonido y calidad PRO</b> (aquí en Ayuda). Puedes apagar el sonido y elegir calidad visual Alta, Media o Ligera según tu celular. Todo lo demás sigue igual: intro oficial Héctor Valencia v22.4, servidor encendido, panel de dueño 👑 y pagos preparados; en la prueba todo sigue gratis.</p>
 <h3>¿Y la v3.4?</h3>
 <p>Intro oficial Héctor Valencia v22.4 al abrir: más fluida en celular modesto, audio limpio desde el principio y vertical completa sin zoom exagerado (se puede saltar). Panel de dueño 👑 para Héctor: anuncio para todos, precios de planes, enlace de pago y datos de transferencia, todo editable solo con su PIN. En <b>Precios</b> ya están los botones de pago; mientras el dueño no ponga su enlace, dicen «Pago en preparación, pronto». En la prueba todo sigue gratis. ✅ Servidor encendido: vitrina y ranking se comparten con todos.</p>
@@ -486,7 +489,7 @@ body.calidad-ligera::before{display:none}
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v4.0 PRO</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v4.1 PRO</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -590,7 +593,72 @@ body.calidad-ligera::before{display:none}
 <script>
 const $=s=>document.querySelector(s);
 const money=n=>"$"+Math.round(n).toLocaleString("es-MX");
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),Math.max(2600,Math.min(8000,m.length*45)))}
+/* ===== v4.1 PRO: dictado por micrófono (nativo Android + respaldo web) =====
+   En la app instalada (APK/WebView) no existe SpeechRecognition web, por eso
+   Android presta su dictado nativo por el puente window.AndroidDictado.
+   En el enlace web (Chrome) se usa SpeechRecognition. Si falta el permiso,
+   la app lo pide con un toque y explica cómo activarlo. */
+let __dictadoCb=null,__dictadoBtn=null;
+function dictadoNativo(){return !!(window.AndroidDictado&&typeof window.AndroidDictado.iniciar==="function")}
+function mensajePermisoMic(){return "🎤 Falta el permiso del micrófono. Toca «Permitir» cuando Android lo pida; si ya no lo pide: Ajustes > Apps > Taller de Inventos IA > Permisos > Micrófono > Permitir, y vuelve a tocar 🎤."}
+function __dictadoTerminar(){
+ if(__dictadoBtn){__dictadoBtn.classList.remove("listening");__dictadoBtn.textContent="🎤";__dictadoBtn=null}
+}
+function __dictadoMostrarError(codigo){
+ const msgs={
+  "permiso":mensajePermisoMic(),
+  "sin-escuchar":"🎤 No te escuché bien. Acércate al celular, habla claro y toca 🎤 otra vez.",
+  "ocupado":"🎤 El micrófono está ocupado un momento. Espera tantito y toca 🎤 otra vez.",
+  "red":"🎤 El dictado necesita internet en este celular y ahorita no respondió. Revisa tu conexión y toca 🎤 otra vez, o escribe tu idea.",
+  "audio":"🎤 No se pudo abrir el micrófono. Revisa que ninguna otra app lo esté usando y toca 🎤 otra vez.",
+  "no-disponible":"🎤 Este celular no trae dictado por voz de Android. Puedes escribir tu idea, o abrir el enlace web en Chrome y dictar ahí.",
+  "cancelado":"🎤 Dictado cancelado. Toca 🎤 cuando quieras intentarlo otra vez."
+ };
+ const m=msgs[codigo]||"🎤 Algo falló con el micrófono. Toca 🎤 otra vez; si sigue, escribe tu idea.";
+ toast(m);
+ const est=$("#micEstado");if(est)est.textContent=m;
+ const mr=$("#micReintentar");if(mr)mr.classList.remove("hidden");
+ if(window.sonidoPro)try{sonidoPro("error")}catch(e){}
+}
+window.__dictadoResultado=function(texto){
+ const cb=__dictadoCb;__dictadoCb=null;__dictadoTerminar();
+ const t=(texto||"").toString().trim();
+ if(t&&cb){cb(t);return}
+ if(!t)__dictadoMostrarError("sin-escuchar");
+};
+window.__dictadoError=function(codigo){
+ __dictadoCb=null;__dictadoTerminar();__dictadoMostrarError(codigo||"generico");
+};
+function dictarTexto(cb,btn){
+ const mr=$("#micReintentar");if(mr)mr.classList.add("hidden");
+ __dictadoCb=cb;__dictadoBtn=btn||null;
+ if(btn){btn.classList.add("listening");btn.textContent="🔴"}
+ if(dictadoNativo()){
+  toast("Te escucho... cuenta tu idea 🎤");
+  try{window.AndroidDictado.iniciar()}
+  catch(e){window.__dictadoError("generico")}
+  return true;
+ }
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){__dictadoCb=null;__dictadoTerminar();__dictadoMostrarError("no-disponible");return false}
+ const r=new SR();r.lang="es-MX";r.interimResults=false;r.maxAlternatives=1;
+ toast("Te escucho... cuenta tu idea 🎤");
+ r.onresult=e=>{try{window.__dictadoResultado(e.results[0][0].transcript)}catch(err){window.__dictadoError("sin-escuchar")}};
+ r.onerror=e=>{
+  const c=e&&e.error;
+  if(c==="not-allowed"||c==="service-not-allowed")window.__dictadoError("permiso");
+  else if(c==="no-speech")window.__dictadoError("sin-escuchar");
+  else if(c==="audio-capture")window.__dictadoError("audio");
+  else if(c==="network")window.__dictadoError("red");
+  else if(c==="aborted")window.__dictadoError("cancelado");
+  else window.__dictadoError("generico");
+ };
+ try{r.start()}catch(e){window.__dictadoError("ocupado")}
+ return true;
+}
+/* ===== fin dictado v4.1 ===== */
+
 
 /* ---------- Cerebro del taller: tipos de invento ---------- */
 const CATS=[
@@ -1155,16 +1223,7 @@ function cambiarTab(tab){
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>cambiarTab(b.dataset.tab));
 $("#crearBtn").onclick=generar;
 $("#ejemploBtn").onclick=()=>{const e=EJEMPLOS[Math.floor(Math.random()*EJEMPLOS.length)];$("#idea").value=e;cambiarTab("crear");generar()};
-$("#micBtn").onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){toast("Tu celular no dejó usar el micrófono aquí; escribe tu idea 🙏");$("#idea").focus();return}
- const r=new SR();r.lang="es-MX";r.interimResults=false;
- const btn=$("#micBtn");btn.classList.add("listening");btn.textContent="🔴";toast("Te escucho... cuenta tu idea 🎤");
- r.onresult=e=>{$("#idea").value=e.results[0][0].transcript};
- r.onend=()=>{btn.classList.remove("listening");btn.textContent="🎤"};
- r.onerror=()=>{btn.classList.remove("listening");btn.textContent="🎤";toast("No te escuché bien; inténtalo otra vez 🙏")};
- r.start();
-};
+$("#micBtn").onclick=()=>dictarTexto(t=>{$("#idea").value=t;toast("¡Listo! Ya escribí tu idea 🎤 Ahora toca crear tu invento 💡")},$("#micBtn"));
 
 /* ---------- Cuentas e inventos por usuario (v2.0) ---------- */
 const AVATARES=["💡","🦸","👩‍🔧","👨‍🏭","🧑‍🎨","🦊","🐶","🌵","🚀","👑"];
@@ -1389,14 +1448,7 @@ function aplicarAjusteTexto(texto){
  actual.ajuste=aj;render();
  toast("¡Listo! "+AJUSTES[aj].nota+" 🪄");
 }
-function escucharTexto(cb){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){toast("Tu celular no dejó usar el micrófono aquí; escríbelo 🙏");return}
- const r=new SR();r.lang="es-MX";r.interimResults=false;toast("Te escucho 🎤");
- r.onresult=e=>cb(e.results[0][0].transcript);
- r.onerror=()=>toast("No te escuché bien; inténtalo otra vez 🙏");
- r.start();
-}
+function escucharTexto(cb){dictarTexto(cb)}
 /* Foto del lugar/materiales: se queda en el celular */
 const fotoInputEl=$("#fotoInput");
 if(fotoInputEl)fotoInputEl.onchange=e=>{
@@ -1901,20 +1953,13 @@ function aplicarCalidad(q){
   const mx=voces.find(v=>v.lang.toLowerCase()==="es-mx");if(mx||voces.length)u.voice=mx||voces[0];
   speechSynthesis.speak(u);};
  const pm=$("#probarMic"),est=$("#micEstado");
- if(pm)pm.onclick=async()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-   if(est)est.textContent="🎤 Este navegador/WebView no deja probar el micrófono. En Chrome (enlace web) sí suele funcionar; en la app instalada depende de tu Android. Siempre puedes escribir tu idea.";
-   sonidoPro("error");return;}
-  try{
-   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   stream.getTracks().forEach(tr=>tr.stop());
-   if(est)est.textContent=SR?"🎤 Micrófono listo ✅ Puedes dictar tu idea con el botón 🎤 de Crear."
-     :"🎤 Tu micrófono responde ✅, pero este navegador no trae dictado por voz; prueba en Chrome o escribe tu idea.";
+ if(pm)pm.onclick=()=>{
+  if(est)est.textContent="🎤 Te escucho... di algo, por ejemplo: «quiero regar mis plantas».";
+  dictarTexto(t=>{
+   if(est)est.textContent="🎤 Micrófono listo ✅ Te escuché: «"+t+"». Ya puedes dictar tu idea con el botón 🎤 de Crear.";
    sonidoPro("guardar");
-  }catch(e){
-   if(est)est.textContent="🎤 No se pudo abrir el micrófono. Revisa el permiso de micrófono de la app/navegador en Ajustes de tu celular.";
-   sonidoPro("error");}};
+  },pm);};
+ const mr=$("#micReintentar");if(mr&&pm)mr.onclick=()=>pm.onclick();
  document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.id==="crearBtn"||b.id==="probarSonido")return;
