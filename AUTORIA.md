@@ -26,3 +26,5 @@ Pendiente de formalizar cuando Héctor lo decida:
 - v3.3 (2026-12-24): intro oficial Héctor Valencia v22.3 al abrir la app (un solo ovni, música «Brisa del Golfo», final suave, orientación vertical, botón Saltar). © 2026 Héctor Valencia.
 
 - v3.4 (2026-12-24): intro oficial Héctor Valencia v22.4 (fluida en celular modesto, audio limpio, vertical completa sin zoom exagerado; un solo ovni, «Brisa del Golfo», botón Saltar). APK firmado localmente con la llave fija y publicado como apk.b64 para conservar la misma firma. © 2026 Héctor Valencia.
+
+- v4.0 PRO (2026-12-26): diseño premium de taller real (tarjetas de cristal, luz y volumen), dibujo y 3D con materiales más creíbles, audio PRO suave sin tronidos con interruptor y pruebas de sonido/voz/micrófono, voz de pasos más natural y selector de calidad visual Alta/Media/Ligera. Conserva intro oficial v22.4, servidor, panel de dueño y pagos preparados. © 2026 Héctor Valencia.

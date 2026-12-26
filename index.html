@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b7285">
+<meta name="theme-color" content="#06222b">
 <title>Taller de Inventos IA — Tu idea, hecha invento</title>
 <meta name="description" content="Cuenta tu idea por voz o texto y recibe tu invento pensado: dibujo, plano, materiales baratos, costo, pasos, precio y anuncio para venderlo.">
 <style>
@@ -148,13 +148,90 @@ ol.pasos li.hablando{background:#fff3bf;border-radius:14px;padding-left:8px;padd
 .precio-row input{width:105px;padding:10px;border:2px solid #dee2e6;border-radius:11px;font-size:16px;text-align:right}
 nav button{font-size:11.5px}
 @media print{nav,.btn,.btn2,.toggle,.chips,.mic{display:none!important}body{background:#fff}.wrap{padding-bottom:10px}}
+
+/* ===== v4.0 PRO: piel premium de taller real ===== */
+:root{--teal:#0a6e82;--teal2:#12a5bd;--orange:#f76707;--yellow:#ffc21c;--ink:#102a33;--muted:#47636d;--radius:24px}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(900px 480px at 85% -80px,rgba(255,194,28,.35),transparent 60%),
+ radial-gradient(800px 520px at -10% 22%,rgba(18,165,189,.38),transparent 60%),
+ radial-gradient(700px 500px at 110% 78%,rgba(247,103,7,.22),transparent 60%),
+ linear-gradient(165deg,#06222b 0%,#0a3542 34%,#0d4a55 62%,#083038 100%);
+ background-attachment:fixed;color:var(--ink);font-size:17px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+ background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.35) 46px 47px),
+ repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.22) 46px 47px)}
+.wrap{max-width:600px;padding:0 14px 112px;position:relative}
+header{background:linear-gradient(150deg,rgba(6,34,43,.92),rgba(10,110,130,.88) 55%,rgba(18,165,189,.85));
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-bottom:1px solid rgba(255,255,255,.28);border-radius:0 0 34px 34px;
+ box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);padding:22px 16px 28px}
+.logo{background:linear-gradient(145deg,#fffbe8,#ffe8a3);border-radius:22px;
+ box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 2px 3px #fff,inset 0 -6px 12px rgba(247,103,7,.35)}
+h1{font-size:29px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.tag{font-size:16px}
+.badge{background:linear-gradient(90deg,#ffd43b,#ff922b);color:#4d2c00;box-shadow:0 6px 18px rgba(255,146,43,.45);padding:7px 14px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,248,232,.94));
+ border:1px solid rgba(255,255,255,.75);border-radius:var(--radius);padding:20px;margin-top:18px;
+ box-shadow:0 22px 44px rgba(0,0,0,.34),inset 0 1px 0 #fff}
+h2{font-size:23px}h3{font-size:19px}
+textarea,select,.formgrid input,.formgrid select,.fullin,.search,.login-form input{
+ background:linear-gradient(180deg,#fff,#fdf6e7);border:2px solid #bfe3ea;border-radius:16px;
+ box-shadow:inset 0 2px 6px rgba(16,42,51,.07)}
+textarea{font-size:19px;min-height:112px}
+select,.fullin{min-height:54px;font-size:17px}
+button{min-height:48px}
+.btn{min-height:60px;font-size:20px;border-radius:18px;
+ background:linear-gradient(145deg,#ffa94d,#f76707 55%,#e8590c);
+ box-shadow:0 14px 30px rgba(247,103,7,.45),inset 0 2px 2px rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.18);
+ transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{box-shadow:0 18px 36px rgba(247,103,7,.55),inset 0 2px 2px rgba(255,255,255,.6)}
+.btn2{min-height:54px;border-radius:16px;background:linear-gradient(160deg,#eefbfd,#d9f2f7);
+ box-shadow:0 8px 20px rgba(10,110,130,.16),inset 0 1px 0 #fff}
+.btn-green{background:linear-gradient(145deg,#51cf66,#2b8a3e 60%,#237032)}
+.mic{min-height:64px;border-radius:18px;background:linear-gradient(150deg,#15aabf,#0a6e82);
+ box-shadow:0 12px 26px rgba(10,110,130,.45),inset 0 2px 2px rgba(255,255,255,.5)}
+.chips button,.checks label{box-shadow:0 6px 16px rgba(10,110,130,.14)}
+.steps3 div,.stat,.plan,.vit-item,.ped-item,.guide div,.parts{
+ background:linear-gradient(160deg,#fff,#fff6df);border:1px solid #f3e2b8;border-radius:18px;
+ box-shadow:0 10px 24px rgba(90,60,0,.10),inset 0 1px 0 #fff}
+.plan.hot{border:2.5px solid var(--yellow);box-shadow:0 18px 38px rgba(255,194,28,.35)}
+.price{font-size:34px}
+#resultado svg,.fotoPrev,canvas.adimg{border-radius:20px;box-shadow:0 20px 42px rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.7)}
+#canvas3d{border-radius:20px;box-shadow:0 20px 42px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.7)}
+ol.pasos li{line-height:1.55;padding-top:4px;padding-bottom:4px}
+ol.pasos li.hablando{background:linear-gradient(90deg,#fff3bf,#ffe8a3);box-shadow:0 0 0 2.5px var(--yellow),0 10px 24px rgba(255,194,28,.35)}
+nav{background:rgba(6,34,43,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ border-top:1px solid rgba(255,255,255,.25);box-shadow:0 -14px 34px rgba(0,0,0,.45)}
+nav button{color:#bfe3ea;min-height:62px}
+nav button.on{color:#ffd43b;text-shadow:0 0 14px rgba(255,212,59,.65)}
+footer{color:#d7f0f5;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sheet{background:linear-gradient(165deg,#fff,#fff6df);border-radius:28px 28px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.45)}
+.pro-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pro-row>*{flex:1}
+.switch{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;background:#eefbfd;
+ border:2px solid #b8e6ee;border-radius:16px;padding:14px;min-height:58px;cursor:pointer}
+.switch input{width:26px;height:26px;accent-color:var(--teal)}
+/* calidad visual elegible */
+body.calidad-media .card,body.calidad-media header,body.calidad-media nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.calidad-ligera *{animation:none!important;transition:none!important}
+body.calidad-ligera .card,body.calidad-ligera header,body.calidad-ligera nav{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+body.calidad-ligera::before{display:none}
+@media (max-width:380px){h1{font-size:24px}.logo{width:56px;height:56px;flex-basis:56px;font-size:33px}
+ .card{padding:16px}nav button{font-size:10.5px}.qgrid,.formgrid{grid-template-columns:1fr 1fr;gap:8px}}
+@media (orientation:landscape) and (min-width:640px){
+ .wrap,.head-in,.nav-in{max-width:880px}
+ .qgrid{grid-template-columns:1fr 1fr 1fr}
+ header{padding:14px 16px 18px}.logo{width:52px;height:52px;flex-basis:52px;font-size:30px}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{body{background:#fff}body::before{display:none}.card{box-shadow:none}}
 </style>
 </head>
 <body>
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v3.4 MEGA · intro oficial HV v22.4</span></div>
+<span class="badge">🚀 v4.0 PRO · diseño y audio al máximo</span></div>
 </div></header>
 
 <div class="wrap">
@@ -362,6 +439,25 @@ nav button{font-size:11.5px}
 
 <!-- AYUDA -->
 <section id="tab-ayuda" class="hidden">
+<div class="card" id="proCard">
+<h2>🎛️ Sonido y calidad PRO</h2>
+<p class="muted">Sonidos suaves de taller, sin tronidos y a volumen cómodo. Tú mandas: apágalos cuando quieras.</p>
+<label class="switch"><input type="checkbox" id="sonidoToggle" checked> 🔊 Sonido de la app</label>
+<div class="pro-row">
+<button class="btn2" id="probarSonido">🎵 Probar sonido</button>
+<button class="btn2" id="probarVoz">🗣️ Probar voz</button>
+<button class="btn2" id="probarMic">🎤 Probar micrófono</button>
+</div>
+<p class="muted" id="micEstado" style="font-size:14.5px"></p>
+<label for="calidadSel">✨ Calidad visual</label>
+<select id="calidadSel">
+<option value="alta">💎 Alta — todo el brillo (celular nuevo)</option>
+<option value="media">⚖️ Media — bonita y ligera</option>
+<option value="ligera">🪶 Ligera — máxima fluidez</option>
+</select>
+<p class="muted" style="font-size:14.5px">En la app instalada (APK) la voz que lee los pasos funciona con la voz de tu Android. El micrófono para dictar tu idea depende del navegador/WebView de tu celular: si no deja, escribe tu idea o usa el enlace web en Chrome.</p>
+</div>
+
 <div class="card">
 <h2>❓ Ayuda rápida</h2>
 <h3>¿Cómo pruebo la app sin Play Store?</h3>
@@ -380,7 +476,9 @@ nav button{font-size:11.5px}
 <h3>¿De quién es esta app?</h3>
 <p><b>Taller de Inventos IA</b> es creación de <b>Héctor Valencia</b>, de Tampico, Tamaulipas. © 2026 Héctor Valencia. Todos los derechos reservados: nadie puede copiar el código, el nombre ni el logo, ni vender copias sin su permiso por escrito. Tus inventos guardados son tuyos.</p>
 
-<h3>🚀 ¿Qué trae la v3.4 MEGA?</h3>
+<h3>🚀 ¿Qué trae la v4.0 PRO?</h3>
+<p>Diseño premium de taller real: tarjetas de cristal, luz y sombras con volumen, dibujo y vista 3D con materiales más creíbles, y audio PRO con sonidos suaves sin tronidos, voz que lee los pasos con ritmo natural y prueba de sonido y micrófono en <b>🎛️ Sonido y calidad PRO</b> (aquí en Ayuda). Puedes apagar el sonido y elegir calidad visual Alta, Media o Ligera según tu celular. Todo lo demás sigue igual: intro oficial Héctor Valencia v22.4, servidor encendido, panel de dueño 👑 y pagos preparados; en la prueba todo sigue gratis.</p>
+<h3>¿Y la v3.4?</h3>
 <p>Intro oficial Héctor Valencia v22.4 al abrir: más fluida en celular modesto, audio limpio desde el principio y vertical completa sin zoom exagerado (se puede saltar). Panel de dueño 👑 para Héctor: anuncio para todos, precios de planes, enlace de pago y datos de transferencia, todo editable solo con su PIN. En <b>Precios</b> ya están los botones de pago; mientras el dueño no ponga su enlace, dicen «Pago en preparación, pronto». En la prueba todo sigue gratis. ✅ Servidor encendido: vitrina y ranking se comparten con todos.</p>
 <h3>¿Y la v3.1?</h3>
 <p>Cerebro inventor con muchos más tipos de invento y preguntas inteligentes, foto de tu lugar con medidas, vista 3D que se gira con el dedo, voz que te lee los pasos, vitrina de vecinos, modo negocio con pedidos y precios de tu ferretería. ✅ Servidor encendido: la vitrina y el ranking ya se comparten con todos; tus inventos guardados siguen en tu celular y sin internet la vitrina local sigue funcionando.</p>
@@ -388,7 +486,7 @@ nav button{font-size:11.5px}
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v3.4 MEGA</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v4.0 PRO</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -719,7 +817,7 @@ function generar(){
  const c=calcular(actual);actual.costo=c.costo;actual.precio=c.precio;actual.ganancia=c.ganancia;actual.anuncio=textosVenta(actual,c).wa;
  vista="dibujo";ventaTab="wa";render();
  $("#resultado").scrollIntoView({behavior:"smooth"});
- try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(ctx.currentTime+.18)}catch(e){}
+ sonidoPro("exito");
  toast("¡Listo! Tu invento quedó pensado 🎉");
 }
 
@@ -773,11 +871,15 @@ function svgDibujo(a){
  <g fill="#ffffffdd"><ellipse cx="66" cy="52" rx="44" ry="17"/><ellipse cx="102" cy="44" rx="30" ry="14"/><ellipse cx="238" cy="34" rx="34" ry="13"/></g>
  <rect y="258" width="400" height="72" fill="url(#grass)"/>
  <g fill="#2b8a3e" opacity=".55">${Array.from({length:14},(_,i)=>`<path d="M${14+i*28} 292 q4 -16 8 0 q4 -12 7 0 Z"/>`).join("")}</g>
- <ellipse cx="200" cy="272" rx="118" ry="15" fill="#00000026"/>
+ <ellipse cx="200" cy="274" rx="128" ry="17" fill="#00000038"/>
+ <ellipse cx="200" cy="270" rx="104" ry="12" fill="#00000026"/>
  <!-- cuerpo del invento con volumen -->
  <polygon points="282,108 318,84 318,232 282,256" fill="#17323b" opacity=".82"/>
  <polygon points="118,108 154,84 318,84 282,108" fill="#ffffff55"/>
  <rect x="118" y="108" width="164" height="148" rx="20" fill="url(#body)"/>
+ <rect x="118" y="108" width="164" height="148" rx="20" fill="none" stroke="#ffffff88" stroke-width="2"/>
+ <g stroke="#00000022" stroke-width="3"><line x1="126" y1="140" x2="274" y2="140"/><line x1="126" y1="216" x2="274" y2="216"/></g>
+ <polygon points="118,108 190,108 140,256 118,256" fill="#ffffff2e"/>
  <rect x="136" y="126" width="128" height="82" rx="15" fill="#ffffff"/>
  <rect x="136" y="126" width="128" height="82" rx="15" fill="none" stroke="#fab005" stroke-width="4"/>
  <text x="200" y="188" font-size="66" text-anchor="middle">${a.icon}</text>
@@ -1331,7 +1433,7 @@ function iniciar3d(a){
 }
 function dibujar3d(cv,a){
  const x=cv.getContext("2d"),W=cv.width,H=cv.height;
- x.clearRect(0,0,W,H);
+ const fondo=x.createLinearGradient(0,0,0,H);fondo.addColorStop(0,"#a5d8ff");fondo.addColorStop(.62,"#e7f7fa");fondo.addColorStop(1,"#c8f2d2");x.fillStyle=fondo;x.fillRect(0,0,W,H);const sol=x.createRadialGradient(W-52,44,4,W-52,44,52);sol.addColorStop(0,"rgba(255,236,153,.95)");sol.addColorStop(1,"rgba(255,236,153,0)");x.fillStyle=sol;x.beginPath();x.arc(W-52,44,52,0,7);x.fill();x.fillStyle="rgba(16,42,51,.28)";x.beginPath();x.ellipse(W/2,H-58,128,17,0,0,7);x.fill();x.fillStyle="rgba(16,42,51,.16)";x.beginPath();x.ellipse(W/2,H-56,164,22,0,0,7);x.fill();
  const mats=((a.mats&&a.mats.length?a.mats:a.baseMats)||[]).slice(0,5);
  const colores=[a.color||"#0b7285","#fab005","#37b24d","#fd7e14","#9775fa"];
  const cos=Math.cos(angulo3d),sin=Math.sin(angulo3d);
@@ -1342,7 +1444,7 @@ function dibujar3d(cv,a){
    const caras=[[0,1,2,3,"#00000022"],[0,1,5,4,color],[1,2,6,5,color],[2,3,7,6,color],[3,0,4,7,color],[4,5,6,7,"#ffffff55"]];
    caras.forEach((c,i)=>{
      x.beginPath();c.slice(0,4).forEach((vi,j)=>j?x.lineTo(v[vi][0],v[vi][1]):x.moveTo(v[vi][0],v[vi][1]));
-     x.closePath();x.fillStyle=i===0?"#00000018":c[4];x.globalAlpha=i>0&&i<5?0.82:1;x.fill();
+     x.closePath();x.fillStyle=i===0?"#00000018":c[4];x.globalAlpha=i===5?1:(i>0?[.96,.72,.55,.82][i-1]:1);x.fill();if(i>0&&i<5){x.globalAlpha=[.10,.30,.45,.20][i-1];x.fillStyle="#06222b";x.fill()}if(i===5){const br=x.createLinearGradient(0,0,W,H);br.addColorStop(0,"rgba(255,255,255,.55)");br.addColorStop(1,"rgba(255,255,255,0)");x.globalAlpha=1;x.fillStyle=br;x.fill()}
      x.globalAlpha=1;x.strokeStyle="#17323b";x.lineWidth=1.6;x.stroke();
    });
    const t=proy(cx,cy,cz+h+16);
@@ -1375,9 +1477,9 @@ function hablarPaso(i){
  if(!window.speechSynthesis){toast("Tu celular no tiene voz aquí; sigue el paso marcado 🔊");return}
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance("Paso "+(pasoActual+1)+". "+actual.steps[pasoActual]);
- u.lang="es-MX";u.rate=0.95;
+ u.lang="es-MX";u.rate=0.92;u.pitch=1.02;u.volume=sonidoActivo()?1:0;
  const voces=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("es"));
- if(voces.length)u.voice=voces[0];
+ const mx=voces.find(v=>v.lang.toLowerCase()==="es-mx")||voces.find(v=>/mexico|mexicana/i.test(v.name||""));if(mx||voces.length)u.voice=mx||voces[0];
  speechSynthesis.speak(u);
 }
 
@@ -1741,7 +1843,86 @@ pintarGuardados();
 pintarVitrina();
 pintarNegocio();
 pintarPrecios();
+/* ===== v4.0 PRO: audio suave y calidad visual ===== */
+let _ctxAudio=null;
+function sonidoActivo(){try{return localStorage.getItem("ti_sonido")!=="off"}catch(e){return true}}
+function ctxAudio(){
+ if(!_ctxAudio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  _ctxAudio=new AC();
+  const comp=_ctxAudio.createDynamicsCompressor();
+  comp.threshold.value=-22;comp.ratio.value=6;comp.connect(_ctxAudio.destination);
+  _ctxAudio._salida=comp;}
+ if(_ctxAudio.state==="suspended")_ctxAudio.resume();
+ return _ctxAudio;
+}
+function tono(freq,dur,vol,tipo,cuando){
+ const ctx=ctxAudio();if(!ctx)return;
+ const t=ctx.currentTime+(cuando||0);
+ const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+ o.type=tipo||"sine";o.frequency.setValueAtTime(freq,t);
+ f.type="lowpass";f.frequency.value=3200;
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(vol,t+0.025);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(f);f.connect(g);g.connect(ctx._salida);
+ o.start(t);o.stop(t+dur+0.05);
+}
+function sonidoPro(tipo){
+ if(!sonidoActivo())return;
+ try{
+  if(tipo==="tap")tono(660,0.09,0.045,"sine",0);
+  else if(tipo==="exito"){tono(523.25,0.22,0.07,"triangle",0);tono(659.25,0.24,0.07,"triangle",0.09);tono(783.99,0.34,0.075,"triangle",0.18);tono(1046.5,0.4,0.05,"sine",0.27);}
+  else if(tipo==="guardar"){tono(587.33,0.18,0.06,"triangle",0);tono(880,0.28,0.06,"triangle",0.1);}
+  else if(tipo==="error"){tono(220,0.22,0.05,"sine",0);tono(196,0.3,0.05,"sine",0.12);}
+  else if(tipo==="prueba"){tono(440,0.3,0.06,"triangle",0);tono(554.37,0.3,0.06,"triangle",0.14);tono(659.25,0.42,0.065,"triangle",0.28);}
+ }catch(e){}
+}
+function aplicarCalidad(q){
+ document.body.classList.remove("calidad-alta","calidad-media","calidad-ligera");
+ document.body.classList.add("calidad-"+q);
+ try{localStorage.setItem("ti_calidad",q)}catch(e){}
+}
+(function iniciarPro(){
+ const tgl=$("#sonidoToggle"),sel=$("#calidadSel");
+ if(tgl){tgl.checked=sonidoActivo();
+  tgl.onchange=()=>{try{localStorage.setItem("ti_sonido",tgl.checked?"on":"off")}catch(e){}
+   if(tgl.checked)sonidoPro("prueba");toast(tgl.checked?"🔊 Sonido encendido":"🔇 Sonido apagado")};}
+ let q="alta";try{q=localStorage.getItem("ti_calidad")||"alta"}catch(e){}
+ if(!["alta","media","ligera"].includes(q))q="alta";
+ aplicarCalidad(q);if(sel){sel.value=q;sel.onchange=()=>{aplicarCalidad(sel.value);sonidoPro("tap");
+  toast("✨ Calidad visual: "+sel.value)};}
+ const ps=$("#probarSonido");if(ps)ps.onclick=()=>{if(!sonidoActivo()){toast("El sonido está apagado 🔇 Enciéndelo arriba");return}sonidoPro("prueba");toast("🎵 Así suena tu taller PRO")};
+ const pv=$("#probarVoz");if(pv)pv.onclick=()=>{
+  if(!window.speechSynthesis){toast("Tu celular no trae voz aquí 🔊");return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance("Hola, soy tu Taller de Inventos. Así se escucha la voz que te lee los pasos.");
+  u.lang="es-MX";u.rate=0.92;u.pitch=1.02;
+  const voces=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("es"));
+  const mx=voces.find(v=>v.lang.toLowerCase()==="es-mx");if(mx||voces.length)u.voice=mx||voces[0];
+  speechSynthesis.speak(u);};
+ const pm=$("#probarMic"),est=$("#micEstado");
+ if(pm)pm.onclick=async()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   if(est)est.textContent="🎤 Este navegador/WebView no deja probar el micrófono. En Chrome (enlace web) sí suele funcionar; en la app instalada depende de tu Android. Siempre puedes escribir tu idea.";
+   sonidoPro("error");return;}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   stream.getTracks().forEach(tr=>tr.stop());
+   if(est)est.textContent=SR?"🎤 Micrófono listo ✅ Puedes dictar tu idea con el botón 🎤 de Crear."
+     :"🎤 Tu micrófono responde ✅, pero este navegador no trae dictado por voz; prueba en Chrome o escribe tu idea.";
+   sonidoPro("guardar");
+  }catch(e){
+   if(est)est.textContent="🎤 No se pudo abrir el micrófono. Revisa el permiso de micrófono de la app/navegador en Ajustes de tu celular.";
+   sonidoPro("error");}};
+ document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="crearBtn"||b.id==="probarSonido")return;
+  sonidoPro("tap");
+ },{passive:true});
+})();
 </script>
-<script src="hv-intro.js" data-auto="on" data-sound="on" data-orientation="vertical"></script>
+<script src="hv-intro.js" data-auto="on" data-sound="on" data-orientation="vertical">
+</script>
 </body>
 </html>
