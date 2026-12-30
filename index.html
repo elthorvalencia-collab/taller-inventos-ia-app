@@ -231,7 +231,7 @@ body.calidad-ligera::before{display:none}
 <header><div class="head-in">
 <div class="logo">💡</div>
 <div><h1>Taller de Inventos IA</h1><p class="tag">Tu idea, hecha invento. Sin gastar mucho.</p>
-<span class="badge">🚀 v4.1 PRO · micrófono arreglado</span></div>
+<span class="badge">🚀 v4.2 PRO · códigos de regalo 🎁</span></div>
 </div></header>
 
 <div class="wrap">
@@ -412,6 +412,12 @@ body.calidad-ligera::before{display:none}
 <button class="btn" id="pagarTaller">💳 Pagar Taller $59</button>
 </div>
 <p class="muted">Ahorita estamos en prueba: <b>todo es gratis</b>. Cuando el dueño active su enlace de pago, podrás pagar aquí mismo; podrás cancelar cuando quieras.</p>
+<div class="plan" style="border-color:var(--yellow)">
+<b>🎁 ¿Te regalaron un código?</b>
+<p id="miPlanTxt" style="margin:8px 0">Tu plan de ahora: <b>🌱 Gratis</b> · 8 inventos completos al mes.</p>
+<button class="btn" id="canjearBtn">🎁 Tengo un código de regalo</button>
+<p class="muted" style="font-size:14px;margin-bottom:0">Si Héctor te mandó un código HV-XXXXXX, canjéalo aquí y tu plan queda activo gratis, sin pagar.</p>
+</div>
 <h3>🏦 Pago por transferencia</h3>
 <p id="transferenciaTxt">Datos de transferencia: <b>por confirmar</b>.</p>
 <p class="muted" id="patrocinadorTxt" style="font-size:14.5px"></p>
@@ -477,7 +483,9 @@ body.calidad-ligera::before{display:none}
 <h3>¿De quién es esta app?</h3>
 <p><b>Taller de Inventos IA</b> es creación de <b>Héctor Valencia</b>, de Tampico, Tamaulipas. © 2026 Héctor Valencia. Todos los derechos reservados: nadie puede copiar el código, el nombre ni el logo, ni vender copias sin su permiso por escrito. Tus inventos guardados son tuyos.</p>
 
-<h3>🎤 ¿Qué trae la v4.1 PRO?</h3>
+<h3>🎁 ¿Qué trae la v4.2 PRO?</h3>
+<p>Códigos de regalo: si Héctor te regala un código (se ve así: <b>HV-XXXXXX</b>), tócalo en <b>Precios → 🎁 Tengo un código de regalo</b> y tu plan Vecino o Taller queda activo gratis por el tiempo del regalo, sin pagar. Tu plan y su fecha de fin se ven en Precios y en tu perfil. Todo lo demás sigue igual: micrófono arreglado, diseño y audio PRO, intro oficial Héctor Valencia v22.4, servidor encendido y panel de dueño 👑, donde solo Héctor genera y apaga los códigos con su PIN.</p>
+<h3>🎤 ¿Y la v4.1 PRO?</h3>
 <p>Micrófono arreglado: en la app instalada ya puedes dictar tu idea, pedir cambios por voz y dar comandos a los pasos. Al tocar 🎤 la app pide el permiso del micrófono con un toque («Permitir») y usa el dictado en español de tu Android; el botón <b>Probar micrófono</b> de arriba te dice qué te escuchó. Todo lo demás sigue igual: diseño y audio PRO, intro oficial Héctor Valencia v22.4, servidor encendido, panel de dueño 👑 y pagos preparados; en la prueba todo sigue gratis.</p>
 <h3>🚀 ¿Y la v4.0 PRO?</h3>
 <p>Diseño premium de taller real: tarjetas de cristal, luz y sombras con volumen, dibujo y vista 3D con materiales más creíbles, y audio PRO con sonidos suaves sin tronidos, voz que lee los pasos con ritmo natural y prueba de sonido y micrófono en <b>🎛️ Sonido y calidad PRO</b> (aquí en Ayuda). Puedes apagar el sonido y elegir calidad visual Alta, Media o Ligera según tu celular. Todo lo demás sigue igual: intro oficial Héctor Valencia v22.4, servidor encendido, panel de dueño 👑 y pagos preparados; en la prueba todo sigue gratis.</p>
@@ -489,7 +497,7 @@ body.calidad-ligera::before{display:none}
 </div>
 </section>
 
-<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v4.1 PRO</footer>
+<footer>Hecho con cariño en Tampico, Tamaulipas 🇲🇽<br>© 2026 Héctor Valencia · Todos los derechos reservados<br>Taller de Inventos IA · v4.2 PRO</footer>
 </div>
 
 <nav><div class="nav-in">
@@ -532,6 +540,7 @@ body.calidad-ligera::before{display:none}
 <button class="login-opt" id="googleBtn">🌐 Entrar con Google<small>Con tu cuenta de Google, en un toque.</small></button>
 <button class="login-opt" id="fbBtn">📘 Entrar con Facebook<small>Con tu nombre y foto de Facebook.</small></button>
 
+<button class="login-opt" id="canjearBtn2">🎁 Tengo un código de regalo<small>Canjea tu código HV-XXXXXX y activa tu plan gratis.</small></button>
 <button class="login-opt" id="duenoBtn2">👑 Soy el dueño<small>Solo Héctor Valencia: panel, anuncio, precios y pagos con tu PIN.</small></button>
 <div class="saved-actions" style="margin-top:14px">
 <button id="logoutBtn">🚪 Salir de mi cuenta</button>
@@ -578,6 +587,20 @@ body.calidad-ligera::before{display:none}
 <label for="cfgPatrocinador">🤝 Patrocinador</label>
 <input id="cfgPatrocinador" class="fullin" maxlength="200" placeholder="Ej. Ferretería La Esquina">
 <button class="btn" id="cfgGuardar">💾 Guardar cambios</button>
+<h3>🎁 Códigos de regalo para tu familia</h3>
+<p class="muted" style="font-size:14px">Genera un código y mándalo por WhatsApp: quien lo canjee en <b>Precios → 🎁 Tengo un código de regalo</b> no paga. El código se puede canjear dentro del tiempo elegido; al canjearlo, el plan dura ese tiempo desde el canje.</p>
+<label for="codPlan">Plan que regalas</label>
+<select id="codPlan" class="fullin"><option value="vecino">🏠 Vecino (20 inventos/mes)</option><option value="taller">🛠️ Taller (60 inventos/mes)</option></select>
+<label for="codDuracion">¿Cuánto dura?</label>
+<select id="codDuracion" class="fullin"><option value="30">30 días</option><option value="180">6 meses</option><option value="365">1 año</option><option value="">Sin vencimiento</option></select>
+<label for="codUsos">¿Cuántas personas lo pueden usar?</label>
+<input id="codUsos" type="number" inputmode="numeric" min="1" max="10000" value="1" class="fullin">
+<label for="codNota">Nota: ¿para quién es? (solo la ves tú)</label>
+<input id="codNota" maxlength="200" placeholder="Ej. Para mi mamá" class="fullin">
+<button class="btn" id="codGenerar">🎁 Generar código de regalo</button>
+<div id="codNuevo"></div>
+<h3>📋 Mis códigos generados</h3>
+<div id="codLista"><p class="muted">Cargando tus códigos…</p></div>
 <h3>🔐 Cambiar mi PIN</h3>
 <div class="formgrid">
 <input id="cfgPinNuevo" placeholder="PIN nuevo" inputmode="numeric" maxlength="8" type="password">
@@ -588,6 +611,14 @@ body.calidad-ligera::before{display:none}
 </div>
 <p class="muted" id="duenoAviso" style="font-size:14px"></p>
 <button class="btn2" id="duenoCerrar">Cerrar</button>
+</div></div>
+<div class="modal" id="canjeModal"><div class="sheet">
+<h2>🎁 Código de regalo</h2>
+<p class="muted">Escribe el código que te regaló Héctor. Se ve así: <b>HV-XXXXXX</b>. Tu plan queda activo gratis por el tiempo del regalo, sin pagar nada.</p>
+<input id="canjeCodigo" placeholder="HV-XXXXXX" maxlength="12" autocomplete="off" autocapitalize="characters" class="fullin" style="margin:6px 0;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:2px;text-align:center">
+<button class="btn" id="canjeConfirmar">🎁 Canjear mi código</button>
+<p class="muted" id="canjeAviso" style="font-size:14.5px"></p>
+<button class="btn2" id="canjeCerrar">Cerrar</button>
 </div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -869,6 +900,11 @@ function textosVenta(a,c){
 function generar(){
  const idea=$("#idea").value.trim();
  if(idea.length<8){toast("Cuéntame tu idea con unas palabritas más 🙏");$("#idea").focus();return}
+ const _plan=planVigente(regaloActual());
+ if(!puedeCrear(_plan,usoMes(),sessionStorage.getItem("ti_dueno")==="1")){
+  toast("Ya usaste tus "+limitePlan(_plan)+" inventos de este mes en tu plan "+nombrePlan(_plan)+". En Precios puedes canjear un código de regalo 🎁");
+  cambiarTab("precios");return;
+ }
  const uso=$("#uso").value, pres=$("#presupuesto").value;
  const cat=detectar(idea,uso);
  const preg=leerPreguntas();
@@ -885,6 +921,7 @@ function generar(){
  const c=calcular(actual);actual.costo=c.costo;actual.precio=c.precio;actual.ganancia=c.ganancia;actual.anuncio=textosVenta(actual,c).wa;
  vista="dibujo";ventaTab="wa";render();
  $("#resultado").scrollIntoView({behavior:"smooth"});
+ sumarUsoMes();
  sonidoPro("exito");
  toast("¡Listo! Tu invento quedó pensado 🎉");
 }
@@ -1261,7 +1298,7 @@ function pintarPerfil(){
  if(u.photo){$("#profileAvatar").innerHTML='<img src="'+u.photo+'" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">'}else{$("#profileAvatar").textContent=u.avatar||"💡"}
  $("#profileName").textContent=u.name+(sessionStorage.getItem("ti_dueno")==="1"?" 👑 Propietario":"");
  const tipo=u.type==="whatsapp"?"💬 WhatsApp •••"+(u.waLast||""):u.type==="google"?"🌐 Cuenta de Google":u.type==="facebook"?"📘 Cuenta de Facebook":u.type==="personal"?"🔐 Cuenta personal":u.type==="invitado"&&u.id!=="guest"?"👋 Invitado":"👋 Sin cuenta todavía";
- $("#profileInfo").textContent=tipo+" · "+nivel+" · "+puntos+" puntos";
+ const _plan=planVigente(u.regalo);$("#profileInfo").textContent=tipo+" · "+nivel+" · "+puntos+" puntos"+(_plan!=="gratis"?" · 🎁 "+nombrePlan(_plan):"");if(typeof pintarMiPlan==="function")pintarMiPlan();
  $("#levelFill").style.width=Math.min(100,5+puntos/2)+"%";
  $("#loginBtn").textContent=u.id==="guest"?"👤 Entrar":"🔄 Cambiar";
  const st=$("#stNivel");if(st){st.textContent=nivel;$("#stPuntos").textContent=puntos+" puntos"}
@@ -1840,6 +1877,7 @@ async function mostrarPanelDueno(){
  const st=await srvRPCJson("taller_stats",{p_pin_hash:duenoHashSesion});
  if(st){$("#dstUsuarios").textContent=st.usuarios;$("#dstVitrina").textContent=st.vitrina;
   $("#dstRanking").textContent=st.ranking;$("#dstLikes").textContent=st.likes}
+ pintarCodigos();
 }
 const duenoBtn=$("#duenoBtn");if(duenoBtn)duenoBtn.onclick=abrirDueno;
 const duenoBtn2=$("#duenoBtn2");if(duenoBtn2)duenoBtn2.onclick=abrirDueno;
@@ -1887,6 +1925,146 @@ $("#duenoSalir").onclick=()=>{
  pintarPerfil();$("#duenoModal").classList.remove("open");toast("Saliste del panel de dueño 🚪");
 };
 pintarConfig();cargarConfig();
+
+/* ---------- v4.2: 🎁 códigos de regalo ---------- */
+/*CODIGOS-PURO*/
+const PLANES={gratis:{nombre:"🌱 Gratis",limite:8},vecino:{nombre:"🏠 Vecino",limite:20},taller:{nombre:"🛠️ Taller",limite:60}};
+function normalizarCodigo(t){return String(t||"").trim().toUpperCase().replace(/\s+/g,"")}
+function codigoValido(t){return /^HV-[A-Z2-9]{6}$/.test(normalizarCodigo(t))}
+function limitePlan(plan){return (PLANES[plan]||PLANES.gratis).limite}
+function nombrePlan(plan){return (PLANES[plan]||PLANES.gratis).nombre}
+function textoDuracion(dias){
+ if(dias===null||dias===undefined||dias==="")return "sin vencimiento";
+ dias=+dias;
+ if(dias===30)return "30 días";if(dias===180)return "6 meses";if(dias===365)return "1 año";
+ return dias+" días";
+}
+function planVigente(regalo,ahora){
+ if(!regalo||!PLANES[regalo.plan]||regalo.plan==="gratis")return "gratis";
+ if(!regalo.hasta)return regalo.plan;
+ return (ahora||Date.now())<regalo.hasta?regalo.plan:"gratis";
+}
+function aplicarCanje(regaloActual,respuesta,ahora){
+ ahora=ahora||Date.now();
+ if(!respuesta||respuesta.ok!==true)return regaloActual||null;
+ const dias=respuesta.duracion_dias;
+ return {plan:respuesta.plan,codigo:respuesta.codigo||"",desde:ahora,
+  hasta:(dias===null||dias===undefined)?null:ahora+(+dias)*86400000};
+}
+function textoMiPlan(regalo,ahora){
+ const plan=planVigente(regalo,ahora);
+ if(plan==="gratis")return "Tu plan de ahora: <b>🌱 Gratis</b> · 8 inventos completos al mes.";
+ const fin=regalo&&regalo.hasta?(" hasta el <b>"+new Date(regalo.hasta).toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})+"</b>"):" <b>sin vencimiento</b>";
+ return "🎁 Tu plan de regalo: <b>"+nombrePlan(plan)+"</b>"+fin+" · "+limitePlan(plan)+" inventos completos al mes, sin pagar.";
+}
+function mensajeRegalo(codigo,plan,dias){
+ return "🎁 ¡Te regalo un pase de Taller de Inventos IA! 💡\n\nTu código es: *"+codigo+"*\nPlan: "+nombrePlan(plan)+" ("+textoDuracion(dias)+"), sin pagar nada.\n\n1. Abre la app: https://elthorvalencia-collab.github.io/taller-inventos-ia-app/\n2. Toca Precios → 🎁 Tengo un código de regalo\n3. Escribe tu código y listo 🎉";
+}
+function estadoCodigo(c,ahora){
+ ahora=ahora||Date.now();
+ if(!c.activo)return "apagado";
+ if(c.vence_en&&new Date(c.vence_en).getTime()<=ahora)return "vencido";
+ if(c.usos>=c.usos_max)return "agotado";
+ return "activo";
+}
+function errorCanje(error){
+ return {invalido:"Ese código no existe. Revísalo letra por letra, debe verse así: HV-XXXXXX 🙏",
+  apagado:"Ese código ya fue apagado por el dueño. Pídele uno nuevo a Héctor 🎁",
+  vencido:"Ese código ya venció. Pídele uno nuevo a Héctor 🎁",
+  agotado:"Ese código ya se usó todas sus veces. Pídele uno nuevo a Héctor 🎁"}[error]
+  ||"No se pudo canjear. Revisa tu internet e inténtalo otra vez.";
+}
+function puedeCrear(plan,usadosEsteMes,esDueno){
+ if(esDueno)return true;
+ return usadosEsteMes<limitePlan(plan);
+}
+/*FIN-CODIGOS-PURO*/
+function regaloActual(){const u=usuarioActual();return u.regalo||null}
+function guardarRegalo(regalo){
+ const u=usuarioActual(),users=leerUsuarios();
+ const rec=users[u.id]||{id:u.id,name:u.name,avatar:u.avatar||"👋",type:u.type||"invitado"};
+ rec.regalo=regalo;users[u.id]=rec;guardarUsuarios(users);
+}
+function pintarMiPlan(){
+ const el=$("#miPlanTxt");if(el)el.innerHTML=textoMiPlan(regaloActual());
+}
+function usoMes(){
+ try{const d=JSON.parse(localStorage.getItem("ti_uso_"+usuarioActual().id)||"null");
+  const mes=new Date().toISOString().slice(0,7);
+  return d&&d.mes===mes?d.n:0}catch(e){return 0}
+}
+function sumarUsoMes(){
+ const mes=new Date().toISOString().slice(0,7);
+ localStorage.setItem("ti_uso_"+usuarioActual().id,JSON.stringify({mes,n:usoMes()+1}));
+}
+function abrirCanje(){cerrarLogin();$("#canjeAviso").textContent="";$("#canjeModal").classList.add("open");setTimeout(()=>$("#canjeCodigo").focus(),80)}
+const canjearBtn=$("#canjearBtn");if(canjearBtn)canjearBtn.onclick=abrirCanje;
+const canjearBtn2=$("#canjearBtn2");if(canjearBtn2)canjearBtn2.onclick=abrirCanje;
+$("#canjeCerrar").onclick=()=>$("#canjeModal").classList.remove("open");
+$("#canjeModal").addEventListener("click",e=>{if(e.target.id==="canjeModal")$("#canjeModal").classList.remove("open")});
+$("#canjeConfirmar").onclick=async()=>{
+ const codigo=normalizarCodigo($("#canjeCodigo").value);
+ if(!codigoValido(codigo)){$("#canjeAviso").textContent=errorCanje("invalido");return}
+ $("#canjeAviso").textContent="Revisando tu código… 🎁";
+ const r=await srvRPCJson("taller_canjear_codigo",{p_codigo:codigo,p_usuario_id:String(usuarioActual().id)});
+ if(r===null){$("#canjeAviso").textContent="No pude conectar con el servidor. Revisa tu internet e inténtalo otra vez.";return}
+ if(r.ok!==true){$("#canjeAviso").textContent=errorCanje(r.error);sonidoPro("error");return}
+ guardarRegalo(aplicarCanje(regaloActual(),r));
+ pintarMiPlan();pintarPerfil();
+ $("#canjeCodigo").value="";
+ $("#canjeAviso").innerHTML="🎉 ¡Listo! "+textoMiPlan(regaloActual());
+ sonidoPro("exito");toast("🎁 ¡Código canjeado! Tu plan ya está activo sin pagar 🎉");
+};
+/* panel dueño: generar / listar / apagar */
+async function pintarCodigos(){
+ const el=$("#codLista");if(!el)return;
+ const lista=await srvRPCJson("taller_listar_codigos",{p_pin_hash:duenoHashSesion});
+ if(lista===null){el.innerHTML='<p class="muted">No pude cargar tus códigos. Revisa tu internet.</p>';return}
+ if(!lista.length){el.innerHTML='<p class="muted">Todavía no generas códigos. Genera el primero aquí arriba 🎁</p>';return}
+ el.innerHTML=lista.map(c=>{
+  const est=estadoCodigo(c);
+  const etiqueta={activo:"✅ activo",apagado:"🚫 apagado",vencido:"⌛ vencido",agotado:"✔️ ya se usó todo"}[est];
+  return '<div class="precio-row"><span><b style="letter-spacing:1px">'+esc(c.codigo)+'</b> · '+nombrePlan(c.plan)+' · '+textoDuracion(c.duracion_dias)
+   +'<br><small class="muted">Usos: '+c.usos+' de '+c.usos_max+' · '+etiqueta+(c.nota?' · '+esc(c.nota):"")+'</small></span>'
+   +(est==="activo"?'<button class="btn2" style="width:auto;padding:9px 12px" data-cod-wa="'+esc(c.codigo)+'" data-cod-plan="'+esc(c.plan)+'" data-cod-dias="'+(c.duracion_dias===null?"":c.duracion_dias)+'">💬 WhatsApp</button>'
+     +'<button class="btn2" style="width:auto;padding:9px 12px" data-cod-apagar="'+esc(c.codigo)+'">🚫 Apagar</button>':"")
+   +'</div>'}).join("");
+ el.querySelectorAll("[data-cod-apagar]").forEach(b=>b.onclick=async()=>{
+  const ok=await srvRPCJson("taller_apagar_codigo",{p_pin_hash:duenoHashSesion,p_codigo:b.dataset.codApagar});
+  toast(ok===true?"🚫 Código "+b.dataset.codApagar+" apagado. Ya no se puede canjear.":"No se pudo apagar. Revisa tu internet.");
+  pintarCodigos();
+ });
+ el.querySelectorAll("[data-cod-wa]").forEach(b=>b.onclick=()=>{
+  const dias=b.dataset.codDias===""?null:+b.dataset.codDias;
+  window.open("https://wa.me/?text="+encodeURIComponent(mensajeRegalo(b.dataset.codWa,b.dataset.codPlan,dias)),"_blank");
+ });
+}
+$("#codGenerar").onclick=async()=>{
+ const plan=$("#codPlan").value;
+ const durTxt=$("#codDuracion").value;
+ const dias=durTxt===""?null:+durTxt;
+ const usos=Math.max(1,Math.min(10000,Math.round(+$("#codUsos").value||1)));
+ const nota=$("#codNota").value.trim().slice(0,200);
+ $("#codNuevo").innerHTML='<p class="muted">Generando tu código… 🎁</p>';
+ const r=await srvRPCJson("taller_generar_codigo",{p_pin_hash:duenoHashSesion,p_plan:plan,p_duracion_dias:dias,p_usos_max:usos,p_nota:nota});
+ if(r===null){$("#codNuevo").innerHTML='<p class="muted">No pude conectar con el servidor. Revisa tu internet.</p>';return}
+ if(r.ok!==true){$("#codNuevo").innerHTML='<p class="muted">No se pudo generar ('+esc(r.error||"error")+'). Entra otra vez a tu panel con tu PIN.</p>';return}
+ const msg=mensajeRegalo(r.codigo,r.plan,r.duracion_dias);
+ $("#codNuevo").innerHTML='<div class="plan" style="border-color:var(--yellow);text-align:center">'
+  +'<p style="margin:4px 0">🎁 Tu código de regalo'+(nota?' para <b>'+esc(nota)+'</b>':"")+'</p>'
+  +'<div style="font-size:34px;font-weight:900;letter-spacing:3px">'+esc(r.codigo)+'</div>'
+  +'<p class="muted" style="margin:4px 0">'+nombrePlan(r.plan)+' · '+textoDuracion(r.duracion_dias)+' · '+r.usos_max+(r.usos_max===1?" uso":" usos")+'</p>'
+  +'<button class="btn2" id="codCopiar">📋 Copiar código</button>'
+  +'<button class="btn" id="codWhats">💬 Mandar por WhatsApp</button></div>';
+ $("#codCopiar").onclick=async()=>{
+  try{await navigator.clipboard.writeText(r.codigo);toast("📋 Código copiado: "+r.codigo)}
+  catch(e){toast("Tu código es "+r.codigo+" — cópialo de la pantalla 🎁")}
+ };
+ $("#codWhats").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+ sonidoPro("exito");toast("🎁 Código generado: "+r.codigo);
+ pintarCodigos();
+};
+pintarMiPlan();
 
 migrarInventos();
 
